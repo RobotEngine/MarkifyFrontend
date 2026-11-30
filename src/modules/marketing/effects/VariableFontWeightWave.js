@@ -346,10 +346,10 @@ export class VariableFontWeightWave {
 
     this.items = new Set();
 
-    this.pipeline.subscribe(id, "pointermove", ({ event }) => {
+    this.pipeline.subscribe(id, "click_move", ({ event }) => {
       this.pointerMove(event.pageX, event.pageY);
     });
-    this.pipeline.subscribe(id, "pointerleave", () => {
+    this.pipeline.subscribe(id, "click_leave", () => {
       this.pointerLeave();
     });
     this.pipeline.subscribe(id, "resize", () => {

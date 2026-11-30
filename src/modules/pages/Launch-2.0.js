@@ -151,5 +151,9 @@ export class Page extends PageFrame {
     this.addEventListener(window, "touchend", (event) => {
       this.pipeline.publish("touchend", { event });
     }, { passive: false });
+    this.addEventListener(document, "pointerleave", (event) => {
+      this.pipeline.publish("pointerleave", { event });
+      this.pipeline.publish("click_leave", { type: "pointerleave", event });
+    });
   }
 }

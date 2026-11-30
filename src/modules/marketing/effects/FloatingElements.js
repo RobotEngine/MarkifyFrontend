@@ -100,6 +100,10 @@ class FloatingElement {
   setScrollProgress(progress, scrollY = 0) {
     this.scrollProgress = Math.min(1, Math.max(0, progress));
     this.currentScrollY = scrollY;
+
+    if (!this.flyToCenter && !this.scrollFade && !this.scrollShrink) {
+      this.renderedScrollProgress = this.scrollProgress;
+    }
   }
 
   setPointer(clientX, clientY, scrollY = this.currentScrollY) {
@@ -111,6 +115,23 @@ class FloatingElement {
   clearPointer() {
     this.pointerX = null;
     this.pointerY = null;
+  }
+
+  snapToRest() {
+    this.clearPointer();
+    this.offsetX = 0;
+    this.offsetY = 0;
+    this.velX = 0;
+    this.velY = 0;
+    this.tiltX = 0;
+    this.tiltY = 0;
+    this.tiltZ = 0;
+    this.velTiltX = 0;
+    this.velTiltY = 0;
+    this.velTiltZ = 0;
+    this.currentPerspective = this.basePerspective;
+    this.currentFocus = 0;
+    this.renderedScrollProgress = this.scrollProgress;
   }
 
   #stepSpring(current, velocity, target) {
@@ -128,7 +149,12 @@ class FloatingElement {
       Math.abs(this.velTiltY) > 0.01 ||
       Math.abs(this.velTiltZ) > 0.01 ||
       Math.abs(this.offsetX) > 0.05 ||
-      Math.abs(this.offsetY) > 0.05
+      Math.abs(this.offsetY) > 0.05 ||
+      Math.abs(this.tiltX) > 0.02 ||
+      Math.abs(this.tiltY) > 0.02 ||
+      Math.abs(this.tiltZ) > 0.02 ||
+      Math.abs(this.currentFocus) > 0.002 ||
+      Math.abs(this.currentPerspective - this.basePerspective) > 0.5
     );
   }
 
@@ -222,6 +248,11 @@ class FloatingElement {
     this.currentPerspective += (targetPerspective - this.currentPerspective) * 0.12;
     this.currentFocus += (targetFocus - this.currentFocus) * 0.1;
 
+    // Snap sub-threshold residuals to exact default values once pointer is gone and motion has settled
+    if (this.pointerX === null && !this.hasActiveMotion()) {
+      this.snapToRest();
+    }
+
     let finalX = restX + this.offsetX;
     let finalY = restY + this.offsetY;
 
@@ -279,6 +310,7 @@ export class FloatingElements {
     this.items = [];
     this.isVisible = true;
     this.isInViewport = true;
+    this.hasPointer = false;
     this.bounds = { left: 0, top: 0, width: 0, height: 0 };
     this.rafId = null;
     this.sleepTimeoutId = null;
@@ -290,7 +322,6 @@ export class FloatingElements {
       this.#updateVisibility(true);
       this.#updateScrollProgress();
       this.#subscribeEvents();
-      this.wake();
     }
   }
 
@@ -307,14 +338,23 @@ export class FloatingElements {
     return window.scrollY ?? window.pageYOffset ?? 0;
   }
 
+  #hasAnyActiveMotion() {
+    for (let item of this.items) {
+      if (item.hasActiveMotion()) return true;
+    }
+    return false;
+  }
+
   #subscribeEvents() {
     if (!this.pipeline || typeof this.pipeline.subscribe !== "function") return;
 
-    this.pipeline.subscribe(this.id, "pointermove", ({ event }) => {
-      if (!this.isVisible || !this.isInViewport) return;
+    this.pipeline.subscribe(this.id, "click_move", ({ event }) => {
       let x = event?.clientX;
       let y = event?.clientY;
       if (typeof x !== "number" || typeof y !== "number") return;
+
+      this.hasPointer = true;
+      if (!this.isVisible || !this.isInViewport) return;
 
       let scrollY = this.#getScrollY();
       for (let item of this.items) {
@@ -323,17 +363,52 @@ export class FloatingElements {
       this.wake();
     });
 
+    this.pipeline.subscribe(this.id, "click_leave", ({ event }) => {
+      if (!event || event.relatedTarget == null) {
+        this.hasPointer = false;
+
+        if (!this.isVisible || !this.isInViewport) {
+          for (let item of this.items) {
+            item.snapToRest();
+            item.update(performance.now(), this.bounds);
+          }
+          this.sleep();
+          return;
+        }
+
+        for (let item of this.items) {
+          item.clearPointer();
+        }
+        // Keep rAF running so items smoothly glide back to their resting state
+        this.wake();
+      }
+    });
+
     this.pipeline.subscribe(this.id, "bounds_change", () => {
       this.#measure();
+      if (!this.isVisible || !this.isInViewport) {
+        this.sleep();
+        return;
+      }
+
       this.#updateScrollProgress();
-      this.wake();
+      if (this.hasPointer || this.#hasAnyActiveMotion()) {
+        this.wake();
+      }
     });
 
     this.pipeline.subscribe(this.id, "resize", () => {
       this.#measure();
       this.#updateVisibility(false);
+      if (!this.isVisible || !this.isInViewport) {
+        this.sleep();
+        return;
+      }
+
       this.#updateScrollProgress();
-      this.wake();
+      if (this.hasPointer || this.#hasAnyActiveMotion()) {
+        this.wake();
+      }
     });
   }
 
@@ -414,7 +489,9 @@ export class FloatingElements {
     if (this.isVisible) {
       this.#measure();
       this.#updateScrollProgress();
-      this.wake();
+      if (this.isInViewport && (this.hasPointer || this.#hasAnyActiveMotion())) {
+        this.wake();
+      }
     }
   }
 
@@ -422,8 +499,13 @@ export class FloatingElements {
     this.flyToCenter = Boolean(enabled);
     for (let item of this.items) {
       item.flyToCenter = this.flyToCenter;
+      if (!this.isAwake) {
+        item.update(performance.now(), this.bounds);
+      }
     }
-    this.wake();
+    if (this.hasPointer || this.#hasAnyActiveMotion()) {
+      this.wake();
+    }
   }
 
   #getScrollDistancePx() {
@@ -458,7 +540,8 @@ export class FloatingElements {
     this.#measure();
     this.#updateScrollProgress();
     item.update(performance.now(), this.bounds);
-    if (this.isVisible) {
+
+    if (this.isVisible && this.isInViewport && (this.hasPointer || this.#hasAnyActiveMotion())) {
       this.wake();
     }
 
@@ -467,6 +550,9 @@ export class FloatingElements {
 
   wake() {
     if (!this.isVisible || !this.isInViewport || this.items.length === 0) {
+      return;
+    }
+    if (!this.hasPointer && !this.#hasAnyActiveMotion()) {
       return;
     }
     if (this.isAwake) return;
@@ -485,17 +571,15 @@ export class FloatingElements {
 
   #tick = (now) => {
     if (!this.isVisible) {
-      this.sleep();
-      return;
+      return this.sleep();
     }
 
     this.#measure();
-    this.#updateScrollProgress();
-
     if (!this.isInViewport) {
-      this.sleep();
-      return;
+      return this.sleep();
     }
+
+    this.#updateScrollProgress();
 
     let anyMoving = false;
     for (let item of this.items) {
@@ -505,7 +589,7 @@ export class FloatingElements {
       }
     }
 
-    if (this.isInViewport && (this.items.length > 0 || anyMoving)) {
+    if (this.isVisible && this.isInViewport && this.items.length > 0 && (this.hasPointer || anyMoving)) {
       this.rafId = requestAnimationFrame(this.#tick);
     } else {
       this.sleep();

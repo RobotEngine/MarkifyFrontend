@@ -5,7 +5,7 @@ import { modal as modalModule } from "@modules/utility/Modal";
 
 import logoIcon from "@assets/logo.svg?raw";
 
-import sessionOneIcon from "@assets/webinars/actm/logo.png?no-inline";
+import sessionOneIcon from "@assets/webinars/101/logo.png?no-inline";
 
 import splashBannerImg from "@assets/webinars/banner.png?no-inline";
 import webinarLogoImg from "@assets/webinars/logo.png?no-inline";
@@ -114,19 +114,19 @@ export class Page extends PageFrame {
           <div class="wDivider"></div>
           <div class="wEventsHolder">
 
-            <a class="wEvent" event="evt-NXKjSU5ZRZHBuD2" style="display: none">
+            <a class="wEvent" event="evt-89hwNDpPE8KAoOG"> <!--style="display: none"-->
               <div class="wEventHeader">
                 <div class="wEventLogo"><img src="${sessionOneIcon}" /></div>
                 <div class="WEventInfo">
-                  <div class="WEventInfoTitle">ACTM 2026 Post-Conference Webinar</div>
+                  <div class="WEventInfoTitle">Markify 101 for Tennessee Teachers & Educators</div>
                   <div class="WEventTimeHolder">
-                    <div date>Thursday, <b>Nov 19</b></div>
-                    <div time><b>3:00 - 3:30 PM</b> CDT</div>
+                    <div date>Tuesday, <b>Jan 12</b></div>
+                    <div time><b>3:30 - 4:00 PM</b> CDT</div>
                   </div>
                 </div>
               </div>
               <div class="wEventContent">
-                <div class="wEventContentText">We hope you had a wonderful ACTM Conference last week! In this webinar, we will be holding an open discussion to answer questions, review Markify features, and just generally hangout together!</div>
+                <div class="wEventContentText">New to Markify? Start the semester with a hands-on walkthrough of Markify where we will demonstrate a simple classroom activity that puts Tennessee's collaboration standards into practice.</div>
                 <button class="largeButton">Register</button>
               </div>
             </a>

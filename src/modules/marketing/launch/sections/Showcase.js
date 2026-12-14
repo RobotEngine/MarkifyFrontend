@@ -59,7 +59,7 @@ export class Frame {
     <div class="scroll">
       <div class="scrollSection overviewContent">
         <div class="centerContent">
-          <svg viewBox="0 0 500 60" class="headerSloganTop">
+          <svg viewBox="0 0 500 70" class="headerSloganTop">
             <path id="slogan-top-curve" d="M 0,58 Q 250,16 500,58" fill="transparent" />
             <text width="500">
               <textPath href="#slogan-top-curve" startOffset="50%" text-anchor="middle">

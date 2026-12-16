@@ -89,7 +89,7 @@ class FloatingElement {
     wrapper.innerHTML = svgMarkup;
 
     let svg = wrapper.querySelector("svg");
-    if (svg) {
+    if (svg != null) {
       svg.style.width = "100%";
       svg.style.height = "100%";
     }

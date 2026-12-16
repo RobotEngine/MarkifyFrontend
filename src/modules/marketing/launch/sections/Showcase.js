@@ -52,7 +52,7 @@ export class Frame {
   html = `
   <section class="section">
     <div class="sticky">
-      <img class="overviewBackdrop" src="${blurBackdrop}" />
+      <div class="overviewBackdrop"></div>
       <div class="overviewCenterBackground"></div>
       <div class="overviewSurroundElements"></div>
     </div>
@@ -77,23 +77,26 @@ export class Frame {
         </div>
       </div>
       <div class="scrollSection"></div>
+      <div class="scrollSection"></div>
     </div>
   </div>
   `;
 
   static scoped = true;
   css = {
-    ".section": `position: relative; display: grid; width: 100%; height: fit-content; min-height: 100vh; min-height: 100dvh; overflow-x: clip`,
+    ".section": `--overviewOpacity: 1; position: relative; display: grid; width: 100%; height: fit-content; min-height: 100vh; min-height: 100dvh; overflow-x: clip`,
     ".sticky, .scroll": `grid-area: 1 / 1`,
 
-    ".sticky": `position: sticky; width: 100%; height: 100vh; height: 100dvh; left: 0; top: 0; pointer-events: none`,
-    ".overviewBackdrop": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; object-fit: cover; opacity: .4; z-index: 1`,
-    ".overviewCenterBackground": `position: absolute; max-width: var(--maxContentWidth); left: 0; top: 0; transform: translate3d(calc(var(--x, 0) - 50%), calc(var(--y, 0) - 50%), 0); background: radial-gradient(var(--pageColor) 40%, transparent 60%); z-index: 2`,
-    ".overviewCenterBackground:after": `content: ""; position: absolute; width: 100%; height: 100%; left: 0; top: 0; background-image: var(--dotsBackground); background-size: 24px 24px; background-position: center center; -webkit-mask-image: radial-gradient(black 20%, transparent 50%); mask-image: radial-gradient(black 30%, transparent 60%); opacity: .04; transform: translate3d(0, var(--dotBackgroundYOffset, 0), 0)`,
+    ".sticky": `position: sticky; width: 100%; height: 100vh; height: 100dvh; left: 0; top: 0; background: var(--hover); pointer-events: none`,
+    ".overviewBackdrop": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background: var(--pageColor); opacity: var(--overviewOpacity); z-index: 1`,
+    ".overviewBackdrop:after": `content: ""; position: absolute; width: 100%; height: 100%; left: 0; top: 0; background-image: url(${blurBackdrop}); background-position: center; background-size: cover; opacity: .3`,
+    ".overviewCenterBackground": `position: absolute; max-width: var(--maxContentWidth); left: 0; top: 0; transform: translate3d(calc(var(--x, 0) - 50%), calc(var(--y, 0) - 50%), 0); background: radial-gradient(rgba(var(--background), var(--overviewOpacity)) 40%, transparent 60%), radial-gradient(rgba(var(--hoverRGB), calc(1 - var(--overviewOpacity))) 40%, transparent 60%); z-index: 2`,
+    ".overviewCenterBackground:after": `content: ""; position: absolute; width: 100%; height: 100%; left: 0; top: 0; background-image: var(--dotsBackground); background-size: 24px 24px; background-position: center; -webkit-mask-image: radial-gradient(black 20%, transparent 50%); mask-image: radial-gradient(black 30%, transparent 60%); opacity: calc(.04 * var(--overviewOpacity)); transform: translate3d(0, var(--dotBackgroundYOffset, 0), 0)`,
     ".overviewSurroundElements": `position: absolute; width: var(--maxContentWidth); height: 100%; max-height: 800px; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; overflow: clip`,
 
     ".scroll": `position: relative; width: 100%; height: fit-content`,
     ".scrollSection": `position: relative; box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: fit-content; min-height: 100vh; min-height: 100dvh; padding-top: var(--scrollOffset); justify-content: center; align-items: center`,
+    ".overviewContent": `opacity: var(--overviewOpacity)`, // filter: blur(calc(10px * (1 - var(--overviewOpacity))))
 
     ".centerContent": `position: relative; box-sizing: border-box; display: flex; flex-direction: column; width: 100%; max-width: 700px; padding: 8px; align-items: center`,
     ".headerSloganTop": `width: 100%; height: auto; font-family: var(--font); font-size: 28px; fill: var(--textColor); font-weight: 500; letter-spacing: 6%`,
@@ -116,12 +119,16 @@ export class Frame {
   
   onBoundsChange() {
     let scrollY = window.scrollY;
+    let fixedHeight = fixed.offsetHeight;
 
     // Handle center background:
     let { x: centerContentX, y: centerContentY, width: centerContentWidth, height: centerContentHeight } = this.overviewCenterContent.getBoundingClientRect();
     this.overviewCenterBackground.style.setProperty("--x", (centerContentX + (centerContentWidth / 2)) + "px");
     this.overviewCenterBackground.style.setProperty("--y", (centerContentY + (centerContentHeight  /2)) + "px");
     this.overviewCenterBackground.style.setProperty("--dotBackgroundYOffset", (scrollY % this.DOT_BACKGROUND_TILE_SIZE) + "px");
+
+    // Handle overview fade out:
+    this.section.style.setProperty("--overviewOpacity", 1 - Math.min((scrollY / (fixedHeight / 2)), 1));
   }
 
   onResize() {
@@ -153,11 +160,12 @@ export class Frame {
   }
 
   js(frame) {
+    this.section = frame.querySelector(".section");
     this.sticky = frame.querySelector(".sticky");
     this.overviewCenterBackground = this.sticky.querySelector(".overviewCenterBackground");
     this.overviewSurroundElements = this.sticky.querySelector(".overviewSurroundElements");
 
-    this.scroll = frame.querySelector(".scroll");
+    this.scroll = this.section.querySelector(".scroll");
     this.overviewContent = this.scroll.querySelector(".overviewContent");
     this.overviewCenterContent = this.overviewContent.querySelector(".centerContent");
     this.headerSloganBottom = this.overviewCenterContent.querySelector(".headerSloganBottom");

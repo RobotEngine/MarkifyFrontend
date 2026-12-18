@@ -132,13 +132,13 @@ export class Frame {
     ".headerPrice": `margin-top: 24px; font-size: 16px; line-height: 150%; text-wrap: balance`,
     ".headerPrice b": `color: var(--theme); font-weight: 700`,
 
-    ".showcaseRig": `--ratio: 626 / 402; --maxWidth: 760px; position: absolute; width: calc(100% - (var(--scrollOffset) * 2)); max-width: min(var(--maxWidth), calc((100cqh - (var(--scrollOffset) * 2)) * var(--ratio))); max-height: 100%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0); aspect-ratio: var(--ratio); opacity: 0; visibility: hidden; z-index: 3`,
+    ".showcaseRig": `--ratio: 626 / 402; --maxWidth: 740px; position: absolute; width: calc(100% - (var(--scrollOffset) * 2)); max-width: min(var(--maxWidth), calc((100cqh - (var(--scrollOffset) * 2)) * var(--ratio))); max-height: 100%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0); aspect-ratio: var(--ratio); opacity: 0; visibility: hidden; z-index: 3`,
     ".showcaseBackdrop": `position: absolute; width: 500%; height: 246%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0) scale(0.88); background-image: url(${classroomBackdrop}); background-position: center; background-size: contain; background-repeat: no-repeat; will-change: transform; z-index: 1`,
     ".showcaseCloseUpHolder": `position: relative; width: 100%; height: 100%; container-type: inline-size; transform: scale(0.72); will-change: transform; z-index: 2`,
     ".showcaseLaptop": `position: absolute; width: 128%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0); z-index: 2`,
     ".showcaseLaptop > svg": `display: block; width: 100%; overflow: visible`,
     ".showcaseDesk": `position: absolute; width: 184%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0); z-index: 1`,
-    ".showcaseDesk > svg": `display: block; width: 100%; overflow: visible`,
+    ".showcaseDesk > svg": `display: block; width: 100%`,
     ".showcaseContent": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background: var(--pageColor); border-radius: 2.11cqw; pointer-events: all; z-index: 3; overflow: clip`,
   };
 

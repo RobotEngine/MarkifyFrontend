@@ -132,9 +132,9 @@ export class Frame {
     ".headerPrice": `margin-top: 24px; font-size: 16px; line-height: 150%; text-wrap: balance`,
     ".headerPrice b": `color: var(--theme); font-weight: 700`,
 
-    ".showcaseRig": `--ratio: 626 / 402; --maxWidth: 760px; position: absolute; width: calc(100% - (var(--scrollOffset) * 2)); max-width: min(var(--maxWidth), calc((100cqh - (var(--scrollOffset) * 2)) * var(--ratio))); max-height: 100%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0); aspect-ratio: var(--ratio); z-index: 3`,
-    ".showcaseBackdrop": `position: absolute; width: 500%; height: 246%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0) scale(0.88); background-image: url(${classroomBackdrop}); background-position: center; background-size: contain; background-repeat: no-repeat; will-change: opacity, transform; opacity: 0; visibility: hidden; z-index: 1`,
-    ".showcaseCloseUpHolder": `position: relative; width: 100%; height: 100%; container-type: inline-size; transform: scale(0.72); will-change: opacity, transform; opacity: 0; visibility: hidden; z-index: 2`,
+    ".showcaseRig": `--ratio: 626 / 402; --maxWidth: 760px; position: absolute; width: calc(100% - (var(--scrollOffset) * 2)); max-width: min(var(--maxWidth), calc((100cqh - (var(--scrollOffset) * 2)) * var(--ratio))); max-height: 100%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0); aspect-ratio: var(--ratio); opacity: 0; z-index: 3`,
+    ".showcaseBackdrop": `position: absolute; width: 500%; height: 246%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0) scale(0.88); background-image: url(${classroomBackdrop}); background-position: center; background-size: contain; background-repeat: no-repeat; will-change: opacity, transform; visibility: hidden; z-index: 1`,
+    ".showcaseCloseUpHolder": `position: relative; width: 100%; height: 100%; container-type: inline-size; transform: scale(0.72); will-change: opacity, transform; visibility: hidden; z-index: 2`,
     ".showcaseLaptop": `position: absolute; width: 128%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0); z-index: 2`,
     ".showcaseLaptop > svg": `display: block; width: 100%; overflow: visible`,
     ".showcaseDesk": `position: absolute; width: 184%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0); z-index: 1`,
@@ -164,15 +164,15 @@ export class Frame {
   applyShowcase() {
     let p = this.showcaseProgress;
 
+    this.showcaseRig.style.opacity = p * p;
+
     // 1. Classroom backdrop (slower zoom for depth):
     let backdropScale = 0.88 + (0.12 * p); // 0.88 -> 1
-    this.showcaseBackdrop.style.opacity = p * p;
     this.showcaseBackdrop.style.transform = `translate3d(-50%, -50%, 0) scale(${backdropScale})`;
     this.showcaseBackdrop.style.visibility = p <= 0.005 ? "hidden" : "visible";
 
     // 2. Laptop + future desk + screen content (faster zoom for parallax):
     let closeUpScale = 0.72 + (0.28 * p); // 0.72 -> 1
-    this.showcaseCloseUpHolder.style.opacity = p * p;
     this.showcaseCloseUpHolder.style.transform = `scale(${closeUpScale})`;
     this.showcaseCloseUpHolder.style.visibility = p <= 0.005 ? "hidden" : "visible";
   }

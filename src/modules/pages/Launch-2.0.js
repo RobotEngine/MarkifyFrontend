@@ -63,7 +63,7 @@ export class Page extends PageFrame {
 
   html = `
   <div class="page">
-    <div class="interface" showoverlay_>
+    <div class="interface">
       <div class="interfaceSide"></div>
       <div class="interfaceCenter">
         <div class="topbarHolder"></div>
@@ -87,10 +87,10 @@ export class Page extends PageFrame {
     ".interface": `position: fixed; display: flex; width: 100%; height: 100%; left: 0; top: 0; pointer-events: none; user-select: none; z-index: 2`,
     ".interfaceSide": `flex: 1`,
     ".interfaceCenter": `position: relative; width: 100%; max-width: var(--maxContentWidth)`,
-    ".topbarHolder": `position: absolute; width: calc(100% - 16px); height: calc(100% - 16px); left: 8px; top: 8px; z-index: 2`,
+    ".topbarHolder": `position: absolute; width: calc(100% - 16px); height: calc(100% - 16px); left: 8px; top: 8px; border-radius: 12px; z-index: 2`,
     ".overlay": `position: absolute; display: none; inset: 0; width: 100%; height: 100%; left: 0; top: 0; z-index: 1`,
     ".interface[showoverlay] .interfaceSide": `background: var(--pageColor)`,
-    ".interface[showoverlay] .topbarHolder": `box-shadow: var(--darkShadow); border-radius: 12px; overflow: hidden`,
+    ".interface[showoverlay] .topbarHolder": `box-shadow: var(--darkShadow); overflow: hidden`,
     ".interface[showoverlay] .overlay": `display: block`,
     ".interface:not([showoverlay]) .topbarTopSection, .interface:not([showoverlay]) .topbarTop": `border-radius: 12px !important`,
 

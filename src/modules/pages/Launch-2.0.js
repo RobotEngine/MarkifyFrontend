@@ -132,11 +132,11 @@ export class Page extends PageFrame {
       }
       this.pipeline.publish("resize", { event });
       this.pipeline.publish("bounds_change", { type: "scroll", event });
-    });
+    }, { passive: true });
     this.addEventListener(window, "scroll", (event) => {
       this.pipeline.publish("scroll", { event });
       this.pipeline.publish("bounds_change", { type: "scroll", event });
-    });
+    }, { passive: true });
     this.addEventListener(window, "pointermove", (event) => {
       this.pipeline.publish("pointermove", { event });
       this.pipeline.publish("click_move", { type: "pointermove", event });
@@ -151,7 +151,7 @@ export class Page extends PageFrame {
     this.addEventListener(window, "touchend", (event) => {
       this.pipeline.publish("touchend", { event });
     }, { passive: false });
-    this.addEventListener(document, "pointerleave", (event) => {
+    this.addEventListener(document, "pointerout", (event) => {
       this.pipeline.publish("pointerleave", { event });
       this.pipeline.publish("click_leave", { type: "pointerleave", event });
     });

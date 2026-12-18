@@ -49,8 +49,8 @@ import dotsblackBackdrop from "@assets/backgrounds/dotsblack.svg?no-inline";
 import dotswhiteBackdrop from "@assets/backgrounds/dotswhite.svg?no-inline";
 
 import classroomBackdrop from "@assets/marketing/launch/showcase/backgrounds/classroom.png?no-inline";
-import laptopModel from "@assets/marketing/launch/showcase/laptop.svg?raw";
-import deskModel from "@assets/marketing/launch/showcase/desk.svg?raw";
+import laptopModel from "@assets/marketing/launch/showcase/laptop.svg?no-inline";
+import deskModel from "@assets/marketing/launch/showcase/desk.svg?no-inline";
 
 export class Frame {
   html = `
@@ -66,8 +66,8 @@ export class Frame {
       <div class="showcaseRig">
         <div class="showcaseBackdrop"></div>
         <div class="showcaseCloseUpHolder">
-          <div class="showcaseLaptop">${laptopModel}</div>
-          <div class="showcaseDesk">${deskModel}</div>
+          <img class="showcaseLaptop" src="${laptopModel}" />
+          <img class="showcaseDesk" src="${deskModel}" />
           <div class="showcaseContent"></div>
         </div>
       </div>
@@ -106,10 +106,10 @@ export class Frame {
     ".sticky": `position: sticky; width: 100%; height: 100vh; height: 100dvh; left: 0; top: 0; background: var(--hover); overflow: clip`,
     ".overviewBackdrop": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background: var(--pageColor); will-change: opacity; z-index: 1`,
     ".overviewBackdrop:after": `content: ""; position: absolute; width: 100%; height: 100%; left: 0; top: 0; background-image: url(${blurBackdrop}); background-position: center; background-size: cover; opacity: .3`,
-    ".overviewCenterBackground": `position: absolute; max-width: var(--maxContentWidth); left: 0; top: 0; transform: translate3d(calc(var(--x, 0px) - 50%), calc(var(--y, 0px) - 50%), 0); will-change: transform; z-index: 2`,
+    ".overviewCenterBackground": `position: absolute; max-width: var(--maxContentWidth); left: 0; top: 0; transform: translate3d(-50%, -50%, 0); will-change: transform; z-index: 2`,
     ".overviewCenterBackground > .gradientA": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background: radial-gradient(var(--pageColor) 40%, transparent 60%); will-change: opacity`,
     ".overviewCenterBackground > .gradientB": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background: radial-gradient(var(--hover) 40%, transparent 60%); opacity: 0; will-change: opacity`,
-    ".overviewCenterBackground > .background": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background-image: var(--dotsBackground); background-size: 24px 24px; background-position: center; -webkit-mask-image: radial-gradient(black 20%, transparent 50%); mask-image: radial-gradient(black 30%, transparent 60%); opacity: 0.04; transform: translate3d(0, var(--dotBackgroundYOffset, 0px), 0); will-change: opacity, transform`,
+    ".overviewCenterBackground > .background": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background-image: var(--dotsBackground); background-size: 24px 24px; background-position: center; -webkit-mask-image: radial-gradient(black 20%, transparent 50%); mask-image: radial-gradient(black 30%, transparent 60%); opacity: 0.04; transform: translate3d(0, 0, 0); will-change: opacity, transform`,
     ".overviewSurroundElements": `position: absolute; width: var(--maxContentWidth); height: 100%; max-height: 800px; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 4; overflow: clip`,
 
     ".scroll": `position: relative; width: 100%; height: fit-content`,
@@ -132,9 +132,9 @@ export class Frame {
     ".headerPrice": `margin-top: 24px; font-size: 16px; line-height: 150%; text-wrap: balance`,
     ".headerPrice b": `color: var(--theme); font-weight: 700`,
 
-    ".showcaseRig": `--ratio: 626 / 402; --maxWidth: 760px; position: absolute; width: calc(100% - (var(--scrollOffset) * 2)); max-width: min(var(--maxWidth), calc((100cqh - (var(--scrollOffset) * 2)) * var(--ratio))); max-height: 100%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0); aspect-ratio: var(--ratio); opacity: 0; z-index: 3`,
-    ".showcaseBackdrop": `position: absolute; width: 500%; height: 246%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0) scale(0.88); background-image: url(${classroomBackdrop}); background-position: center; background-size: contain; background-repeat: no-repeat; will-change: opacity, transform; visibility: hidden; z-index: 1`,
-    ".showcaseCloseUpHolder": `position: relative; width: 100%; height: 100%; container-type: inline-size; transform: scale(0.72); will-change: opacity, transform; visibility: hidden; z-index: 2`,
+    ".showcaseRig": `--ratio: 626 / 402; --maxWidth: 760px; position: absolute; width: calc(100% - (var(--scrollOffset) * 2)); max-width: min(var(--maxWidth), calc((100cqh - (var(--scrollOffset) * 2)) * var(--ratio))); max-height: 100%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0); aspect-ratio: var(--ratio); opacity: 0; visibility: hidden; z-index: 3`,
+    ".showcaseBackdrop": `position: absolute; width: 500%; height: 246%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0) scale(0.88); background-image: url(${classroomBackdrop}); background-position: center; background-size: contain; background-repeat: no-repeat; will-change: transform; z-index: 1`,
+    ".showcaseCloseUpHolder": `position: relative; width: 100%; height: 100%; container-type: inline-size; transform: scale(0.72); will-change: transform; z-index: 2`,
     ".showcaseLaptop": `position: absolute; width: 128%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0); z-index: 2`,
     ".showcaseLaptop > svg": `display: block; width: 100%; overflow: visible`,
     ".showcaseDesk": `position: absolute; width: 184%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0); z-index: 1`,
@@ -149,41 +149,77 @@ export class Frame {
   showcaseProgress = 0;
   targetShowcaseProgress = 0;
   scrollRAF = null;
+  lastRAFTime = null;
   fadeStart = 0;
+
+  floatingManager = null;
+  waveManager = null;
+  _overviewVis = "visible";
+  _showcaseVis = "hidden";
 
   applyOverviewOpacity() {
     let opacity = this.overviewOpacity;
+    let hidden = opacity <= 0.005;
+    let vis = hidden ? "hidden" : "visible";
+
+    if (vis !== this._overviewVis) {
+      this._overviewVis = vis;
+      this.overviewBackdrop.style.visibility = vis;
+      this.overviewCenterBackground.style.visibility = vis;
+      this.overviewContent.style.visibility = vis;
+      if (this.waveManager != null) {
+        this.waveManager.setPaused(hidden);
+      }
+    }
+    if (hidden) return;
+
     this.overviewBackdrop.style.opacity = opacity;
     this.overviewContent.style.opacity = opacity;
     this.gradientA.style.opacity = opacity;
     this.gradientB.style.opacity = 1 - opacity;
     this.dotsBackground.style.opacity = 0.04 * opacity;
-    this.overviewContent.style.visibility = opacity <= 0.005 ? "hidden" : "visible";
   }
 
   applyShowcase() {
     let p = this.showcaseProgress;
+    let vis = p <= 0.005 ? "hidden" : "visible";
+
+    if (vis !== this._showcaseVis) {
+      this._showcaseVis = vis;
+      this.showcaseRig.style.visibility = vis;
+    }
+    if (vis === "hidden") return;
 
     this.showcaseRig.style.opacity = p * p;
 
     // 1. Classroom backdrop (slower zoom for depth):
     let backdropScale = 0.88 + (0.12 * p); // 0.88 -> 1
     this.showcaseBackdrop.style.transform = `translate3d(-50%, -50%, 0) scale(${backdropScale})`;
-    this.showcaseBackdrop.style.visibility = p <= 0.005 ? "hidden" : "visible";
 
-    // 2. Laptop + future desk + screen content (faster zoom for parallax):
+    // 2. Laptop + desk + screen content (faster zoom for parallax):
     let closeUpScale = 0.72 + (0.28 * p); // 0.72 -> 1
     this.showcaseCloseUpHolder.style.transform = `scale(${closeUpScale})`;
-    this.showcaseCloseUpHolder.style.visibility = p <= 0.005 ? "hidden" : "visible";
   }
 
-  scrollRefresh() {
+  wakeScrollRAF() {
+    if (this.scrollRAF == null) {
+      this.scrollRAF = requestAnimationFrame((now) => this.scrollRefresh(now));
+    }
+  }
+
+  scrollRefresh(now = performance.now()) {
+    let dt = this.lastRAFTime == null ? 1 / 60 : Math.min(Math.max((now - this.lastRAFTime) / 1000, 0), 0.05);
+    this.lastRAFTime = now;
+    // Normalized to 60Hz (dtScale = 1 at 60fps -> scrollLerp = 0.15)
+    let dtScale = Math.min(Math.max(dt * 60, 0.1), 2.0);
+    let scrollLerp = 1 - Math.pow(1 - 0.15, dtScale);
+
     let needsNextFrame = false;
 
     // 1. Overview fade:
     let overviewDiff = this.targetOverviewOpacity - this.overviewOpacity;
     if (Math.abs(overviewDiff) > 0.001) {
-      this.overviewOpacity += overviewDiff * 0.15;
+      this.overviewOpacity += overviewDiff * scrollLerp;
       this.applyOverviewOpacity();
       needsNextFrame = true;
     } else if (this.overviewOpacity !== this.targetOverviewOpacity) {
@@ -194,7 +230,7 @@ export class Frame {
     // 2. Showcase backdrop + laptop zoom:
     let showcaseDiff = this.targetShowcaseProgress - this.showcaseProgress;
     if (Math.abs(showcaseDiff) > 0.001) {
-      this.showcaseProgress += showcaseDiff * 0.15;
+      this.showcaseProgress += showcaseDiff * scrollLerp;
       this.applyShowcase();
       needsNextFrame = true;
     } else if (this.showcaseProgress !== this.targetShowcaseProgress) {
@@ -202,19 +238,26 @@ export class Frame {
       this.applyShowcase();
     }
 
-    if (needsNextFrame == true) {
-      this.scrollRAF = requestAnimationFrame(() => this.scrollRefresh());
+    // 3. Surround floating elements (single consolidated rAF):
+    if (this.floatingManager != null && this.floatingManager.step(now, dtScale)) {
+      needsNextFrame = true;
+    }
+
+    // 4. Variable font weight wave (single consolidated rAF):
+    if (this.waveManager != null && this.waveManager.step(now, dtScale)) {
+      needsNextFrame = true;
+    }
+
+    if (needsNextFrame) {
+      this.scrollRAF = requestAnimationFrame((ts) => this.scrollRefresh(ts));
     } else {
       this.scrollRAF = null;
+      this.lastRAFTime = null;
     }
   }
 
   onBoundsChange(instant = false) {
     let scrollY = window.scrollY;
-
-    // Keep position locked 1:1 with scroll (no lag):
-    this.overviewCenterBackground.style.setProperty("--y", (this.centerY - scrollY) + "px");
-    this.overviewCenterBackground.style.setProperty("--dotBackgroundYOffset", (scrollY % this.DOT_BACKGROUND_TILE_SIZE) + "px");
 
     // Shift fade/zoom progress so nothing starts until .centerContent clears the bottom edge:
     let fadeScroll = Math.max(scrollY - this.fadeStart, 0);
@@ -226,13 +269,35 @@ export class Frame {
     let showcaseEnd = this.fixedHeight * 0.75;
     this.targetShowcaseProgress = Math.min(fadeScroll / showcaseEnd, 1);
 
-    if (instant == true) {
+    // Keep position locked 1:1 with scroll directly on transform (avoids CSS var cascade):
+    if (instant || this.overviewOpacity > 0.005 || this.targetOverviewOpacity > 0.005) {
+      this.overviewCenterBackground.style.transform = `translate3d(calc(${this.centerX}px - 50%), calc(${this.centerY - scrollY}px - 50%), 0)`;
+      this.dotsBackground.style.transform = `translate3d(0, ${scrollY % this.DOT_BACKGROUND_TILE_SIZE}px, 0)`;
+    }
+
+    let floatingChanged = false;
+    if (this.floatingManager != null) {
+      floatingChanged = this.floatingManager.setScrollProgress(
+        fadeScroll / Math.max(1, this.fixedHeight),
+        scrollY,
+        instant
+      );
+    }
+
+    if (instant) {
       this.overviewOpacity = this.targetOverviewOpacity;
       this.applyOverviewOpacity();
       this.showcaseProgress = this.targetShowcaseProgress;
       this.applyShowcase();
-    } else if (this.scrollRAF == null) {
-      this.scrollRAF = requestAnimationFrame(() => this.scrollRefresh());
+      if (this.floatingManager != null) {
+        this.wakeScrollRAF();
+      }
+    } else if (
+      this.targetOverviewOpacity !== this.overviewOpacity ||
+      this.targetShowcaseProgress !== this.showcaseProgress ||
+      floatingChanged
+    ) {
+      this.wakeScrollRAF();
     }
   }
 
@@ -248,7 +313,6 @@ export class Frame {
 
     this.overviewCenterBackground.style.width = (rect.width * 2) + "px";
     this.overviewCenterBackground.style.height = (rect.height * 2) + "px";
-    this.overviewCenterBackground.style.setProperty("--x", this.centerX + "px");
   }
 
   updateConnectLogin() {
@@ -293,11 +357,29 @@ export class Frame {
     this.showcaseBackdrop = this.showcaseRig.querySelector(".showcaseBackdrop");
     this.showcaseCloseUpHolder = this.showcaseRig.querySelector(".showcaseCloseUpHolder");
 
-    // Setup Variable Text:
-    let waveManager = new VariableFontWeightWave("overviewHeaderText", this.parent.pipeline);
-    waveManager.add(this.headerSloganBottom, "Everyone's Desk", {
+    // Setup Variable Text (driven by Showcase's single rAF):
+    this.waveManager = new VariableFontWeightWave("overviewHeaderText", this.parent.pipeline, {
+      externalLoop: true,
+      onWake: () => this.wakeScrollRAF()
+    });
+    this.waveManager.add(this.headerSloganBottom, "Everyone's Desk", {
       maxWeight: 800,
       waveOnStart: true
+    });
+
+    // Listen once for SurroundElements' FloatingElements manager BEFORE calling setFrame:
+    this.overviewSurroundElements.addEventListener("floatingElementsReady", (event) => {
+      this.floatingManager = event.detail;
+      this.floatingManager.setWakeCallback(() => this.wakeScrollRAF());
+      if (this.fixedHeight) {
+        let fadeScroll = Math.max(window.scrollY - this.fadeStart, 0);
+        this.floatingManager.setScrollProgress(
+          fadeScroll / Math.max(1, this.fixedHeight),
+          window.scrollY,
+          true
+        );
+      }
+      this.wakeScrollRAF();
     });
 
     // Setup surround elements:

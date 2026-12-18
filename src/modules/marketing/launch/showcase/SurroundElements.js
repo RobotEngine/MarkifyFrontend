@@ -72,8 +72,13 @@ export class Frame {
       container: frame,
       flyToCenter: true,
       scrollFade: true,
-      scrollShrink: true
+      scrollShrink: true,
+      externalLoop: true
     });
+    frame.dispatchEvent(new CustomEvent("floatingElementsReady", {
+      bubbles: true,
+      detail: manager
+    }));
 
     manager.createElement({
       x: 8,

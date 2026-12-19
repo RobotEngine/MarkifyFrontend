@@ -85,13 +85,13 @@ export class Page extends PageFrame {
   css = {
     ".page": `--maxContentWidth: 1200px; --scrollOffset: 66px; --playfulFont: "Playpen Sans Variable", sans-serif; position: relative; width: 100%; height: fit-content; min-height: 100vh; min-height: 100dvh`,
     ".interface": `position: fixed; display: flex; width: 100%; height: 100%; left: 0; top: 0; pointer-events: none; user-select: none; z-index: 2`,
-    ".interfaceSide": `flex: 1`,
+    ".interfaceSide": `flex: 1; background: var(--pageColor); opacity: 0; transition: .2s`,
     ".interfaceCenter": `position: relative; width: 100%; max-width: var(--maxContentWidth)`,
     ".topbarHolder": `position: absolute; width: calc(100% - 16px); height: calc(100% - 16px); left: 8px; top: 8px; border-radius: 12px; z-index: 2`,
-    ".overlay": `position: absolute; display: none; inset: 0; width: 100%; height: 100%; left: 0; top: 0; z-index: 1`,
-    ".interface[showoverlay] .interfaceSide": `background: var(--pageColor)`,
+    ".overlay": `position: absolute; inset: 0; width: 100%; height: 100%; left: 0; top: 0; z-index: 1; opacity: 0; transition: .2s; pointer-events: none`,
     ".interface[showoverlay] .topbarHolder": `box-shadow: var(--darkShadow); overflow: hidden`,
-    ".interface[showoverlay] .overlay": `display: block`,
+    ".interface[showoverlay] .interfaceSide": `opacity: 1 !important`,
+    ".interface[showoverlay] .overlay": `opacity: 1 !important`,
     ".interface:not([showoverlay]) .topbarTopSection, .interface:not([showoverlay]) .topbarTop": `border-radius: 12px !important`,
 
     ".container": `position: relative; width: 100%; height: fit-content; z-index: 1`,

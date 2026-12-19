@@ -159,7 +159,7 @@ export class Frame {
   STAGE2_ENTER_VH = 0.75;   // Hero -> stationary laptop finished
   STAGE2_DWELL_VH = 0.25;   // Laptop stays stationary & interactive for demos
   STAGE3_ZOOM_VH = .75;     // Laptop zooms outward & Section 3 zooms into viewport
-  STAGE3_DWELL_VH = 0.25;   // Short pinned buffer at 1:1 before unsticking into normal scroll
+  STAGE3_DWELL_VH = 0;   // Short pinned buffer at 1:1 before unsticking into normal scroll
 
   // Single unified scroll timeline (all stage progresses derive from renderedFadeScroll):
   renderedFadeScroll = 0;
@@ -300,9 +300,9 @@ export class Frame {
     this.showcaseCloseUpHolder.style.transform = `scale(${closeUpScale})`;
 
     // Hardware gently fades over the final stretch of zoom-out so exit is seamless:
-    let hardwareOpacity = 1 - Math.min(Math.max((q - 0.6) / 0.4, 0), 1);
-    this.showcaseLaptop.style.opacity = hardwareOpacity;
-    this.showcaseDesk.style.opacity = hardwareOpacity;
+    //let hardwareOpacity = 1 - Math.min(Math.max((q - 0.6) / 0.4, 0), 1);
+    //this.showcaseLaptop.style.opacity = hardwareOpacity;
+    //this.showcaseDesk.style.opacity = hardwareOpacity;
 
     // .showcaseContent (DEMOs) stays visible/interactive during Stage 2, then fades out into Section 3:
     //let demoOpacity = 1 - Math.min(Math.max((q - 0.1) / 0.4, 0), 1);

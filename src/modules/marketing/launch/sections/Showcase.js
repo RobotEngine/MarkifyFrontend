@@ -158,7 +158,7 @@ export class Frame {
   // Scroll pacing (multipliers of viewport height after fadeStart):
   STAGE2_ENTER_VH = 0.75;   // Hero -> stationary laptop finished
   STAGE2_DWELL_VH = 0.25;   // Laptop stays stationary & interactive for demos
-  STAGE3_ZOOM_VH = 0.5;     // Laptop zooms outward & Section 3 zooms into viewport
+  STAGE3_ZOOM_VH = .75;     // Laptop zooms outward & Section 3 zooms into viewport
   STAGE3_DWELL_VH = 0.25;   // Short pinned buffer at 1:1 before unsticking into normal scroll
 
   // Single unified scroll timeline (all stage progresses derive from renderedFadeScroll):

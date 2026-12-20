@@ -71,6 +71,9 @@ export class Frame {
           <div class="showcaseContent"></div>
         </div>
       </div>
+      <div class="showcaseNav">
+        <div style="width: 1000px"></div>
+      </div>
     </div>
     <div class="overviewContent">
       <div class="centerContent">
@@ -145,6 +148,8 @@ export class Frame {
     ".showcaseDesk": `position: absolute; width: 184%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0); z-index: 1`,
     ".showcaseDesk > svg": `display: block; width: 100%`,
     ".showcaseContent": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background: var(--pageColor); border-radius: 2.11cqw; pointer-events: none; z-index: 3; overflow: clip`,
+    ".showcaseNav": `--bottomPosition: 24px; --navHeight: 50px; position: absolute; box-sizing: border-box; width: var(--navHeight); height: var(--navHeight); left: 0; right: 0; bottom: var(--bottomPosition); margin: 0 auto; border-radius: calc(var(--navHeight) / 2); background: var(--pageColor); box-shadow: var(--darkShadow); opacity: 0; visibility: hidden; pointer-events: none; overflow: clip; transform: translate3d(0, 30px, 0) scale(0.92); transition: transform 0.3s cubic-bezier(0.4, 0, 1, 1), width 0.28s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease-in, visibility 0s linear 0.3s; z-index: 5`,
+    ".showcaseNav[show]": `width: min(800px, calc(100% - (var(--bottomPosition) * 2))); opacity: 1; visibility: visible; pointer-events: all; transform: translate3d(0, 0, 0) scale(1); transition: transform 0.78s cubic-bezier(0.22, 2, 0.36, 1), width 0.78s cubic-bezier(0.32, 0.72, 0, 1) 0.08s, opacity 0.28s ease-out, visibility 0s linear 0s`,
 
     ".purposeTrack": `position: relative; width: 100%; height: fit-content; z-index: 2`,
     ".purposeSticky": `position: sticky; top: 0; left: 0; width: 100%; height: fit-content; visibility: hidden; pointer-events: none`,
@@ -157,7 +162,7 @@ export class Frame {
 
   // Scroll pacing (multipliers of viewport height after fadeStart):
   STAGE2_ENTER_VH = 0.75;   // Hero -> stationary laptop finished
-  STAGE2_DWELL_VH = 0.25;   // Laptop stays stationary & interactive for demos
+  STAGE2_DWELL_VH = 0.5;   // Laptop stays stationary & interactive for demos
   STAGE3_ZOOM_VH = .75;     // Laptop zooms outward & Section 3 zooms into viewport
   STAGE3_DWELL_VH = 0;   // Short pinned buffer at 1:1 before unsticking into normal scroll
 
@@ -190,6 +195,7 @@ export class Frame {
   _showcaseVis = "hidden";
   _purposeState = "hidden";
   _isZoomedIn = false;
+  _showDemoNav = false;
 
   applyTimeline() {
     let s = this.renderedFadeScroll;
@@ -229,6 +235,17 @@ export class Frame {
   applyShowcase() {
     let p = this.showcaseProgress;
     let q = this.zoomOutProgress;
+
+    // 0b. Show demo bar only when Stage 2 is fully visible and before Stage 3 zoom starts:
+    let showDemoNav = p >= 0.995 && q <= 0.005;
+    if (showDemoNav !== this._showDemoNav) {
+      this._showDemoNav = showDemoNav;
+      if (showDemoNav) {
+        this.showcaseNav.setAttribute("show", "");
+      } else {
+        this.showcaseNav.removeAttribute("show");
+      }
+    }
 
     // 0. Update border of the page:
     let isZoomedIn = p > 0.005 && q >= 0.995;
@@ -542,6 +559,7 @@ export class Frame {
     this.showcaseLaptop = this.showcaseCloseUpHolder.querySelector(".showcaseLaptop");
     this.showcaseDesk = this.showcaseCloseUpHolder.querySelector(".showcaseDesk");
     this.showcaseContent = this.showcaseCloseUpHolder.querySelector(".showcaseContent");
+    this.showcaseNav = this.sticky.querySelector(".showcaseNav");
 
     this.purposeTrack = this.section.querySelector(".purposeTrack");
     this.purposeSticky = this.purposeTrack.querySelector(".purposeSticky");

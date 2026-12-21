@@ -44,6 +44,9 @@ import {
 
 import { VariableFontWeightWave } from "../../effects/VariableFontWeightWave";
 
+import nextArrowIcon from "@assets/lesson/timeline/next.svg?raw";
+import backArrowIcon from "@assets/lesson/timeline/back.svg?raw";
+
 import blurBackdrop from "@assets/backgrounds/cursorgradient.svg?no-inline";
 import dotsblackBackdrop from "@assets/backgrounds/dotsblack.svg?no-inline";
 import dotswhiteBackdrop from "@assets/backgrounds/dotswhite.svg?no-inline";
@@ -72,7 +75,9 @@ export class Frame {
         </div>
       </div>
       <div class="showcaseNav">
-        <div style="width: 1000px"></div>
+        <button class="showcaseNavButton" title="Previous Showcase"><div>${backArrowIcon}</div></button>
+        <div class="showcaseNavButtons"></div>
+        <button class="showcaseNavButton" title="Next Showcase"><div>${nextArrowIcon}</div></button>
       </div>
     </div>
     <div class="overviewContent">
@@ -148,8 +153,13 @@ export class Frame {
     ".showcaseDesk": `position: absolute; width: 184%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0); z-index: 1`,
     ".showcaseDesk > svg": `display: block; width: 100%`,
     ".showcaseContent": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background: var(--pageColor); border-radius: 2.11cqw; pointer-events: none; z-index: 3; overflow: clip`,
-    ".showcaseNav": `--bottomPosition: 24px; --navHeight: 50px; position: absolute; box-sizing: border-box; width: var(--navHeight); height: var(--navHeight); left: 0; right: 0; bottom: var(--bottomPosition); margin: 0 auto; border-radius: calc(var(--navHeight) / 2); background: var(--pageColor); box-shadow: var(--darkShadow); opacity: 0; visibility: hidden; pointer-events: none; overflow: clip; transform: translate3d(0, 30px, 0) scale(0.92); transition: transform 0.3s cubic-bezier(0.4, 0, 1, 1), width 0.28s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease-in, visibility 0s linear 0.3s; z-index: 5`,
+    ".showcaseNav": `--bottomPosition: 24px; --navHeight: 50px; --spaceMargin: 8px; position: absolute; box-sizing: border-box; display: flex; gap: 6px; width: var(--navHeight); height: calc(var(--navHeight) + (var(--spaceMargin) * 2)); left: 0; right: 0; bottom: calc(var(--bottomPosition) - var(--spaceMargin)); margin: 0 auto; border-radius: calc(var(--navHeight) / 2); opacity: 0; visibility: hidden; pointer-events: none; overflow: clip; transform: translate3d(0, 30px, 0) scale(0.92); justify-content: center; align-items: center; transition: transform 0.3s cubic-bezier(0.4, 0, 1, 1), width 0.28s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease-in, visibility 0s linear 0.3s; z-index: 5`,
     ".showcaseNav[show]": `width: min(800px, calc(100% - (var(--bottomPosition) * 2))); opacity: 1; visibility: visible; pointer-events: all; transform: translate3d(0, 0, 0) scale(1); transition: transform 0.78s cubic-bezier(0.22, 2, 0.36, 1), width 0.78s cubic-bezier(0.32, 0.72, 0, 1) 0.08s, opacity 0.28s ease-out, visibility 0s linear 0s`,
+    ".showcaseNavButton": `--scale: 1; position: relative; flex-shrink: 0; width: var(--navHeight); height: var(--navHeight); border-radius: calc(var(--navHeight) / 2)`,
+    ".showcaseNavButton:active": `--scale: .94 !important`,
+    ".showcaseNavButton > div": `position: absolute; display: flex; width: 40px; height: 40px; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--scale)); background: var(--pageColor); box-shadow: var(--darkShadow); border-radius: 20px; justify-content: center; align-items: center; transition: .2s`,
+    ".showcaseNavButton > div > svg": `width: 80%; height: 80%`,
+    ".showcaseNavButtons": `flex: 1; height: var(--navHeight); background: var(--pageColor); box-shadow: var(--darkShadow); border-radius: calc(var(--navHeight) / 2)`,
 
     ".purposeTrack": `position: relative; width: 100%; height: fit-content; z-index: 2`,
     ".purposeSticky": `position: sticky; top: 0; left: 0; width: 100%; height: fit-content; visibility: hidden; pointer-events: none`,

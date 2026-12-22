@@ -75,9 +75,16 @@ export class Frame {
         </div>
       </div>
       <div class="showcaseNav">
-        <button class="showcaseNavButton" title="Previous Showcase"><div>${backArrowIcon}</div></button>
-        <div class="showcaseNavButtons"></div>
-        <button class="showcaseNavButton" title="Next Showcase"><div>${nextArrowIcon}</div></button>
+        <button class="showcaseNavButtonArrow" title="Previous Showcase"><div>${backArrowIcon}</div></button>
+        <div class="showcaseNavButtonsContainer hideScroll">
+          <button class="showcaseNavButton" selected><div>Annotation</div></button>
+          <button class="showcaseNavButton"><div>Discussion</div></button>
+          <button class="showcaseNavButton"><div>Socratic Seminar</div></button>
+          <button class="showcaseNavButton"><div>Notetaking</div></button>
+          <button class="showcaseNavButton"><div>Brainstorming</div></button>
+          <button class="showcaseNavButton"><div>Diagramming</div></button>
+        </div>
+        <button class="showcaseNavButtonArrow" title="Next Showcase"><div>${nextArrowIcon}</div></button>
       </div>
     </div>
     <div class="overviewContent">
@@ -147,19 +154,23 @@ export class Frame {
 
     ".showcaseRig": `--ratio: 626 / 402; --maxWidth: 740px; position: relative; width: calc(100% - 32px); max-width: min(var(--maxWidth), max(120px, calc((100cqh - (var(--scrollOffset) * 2)) * var(--ratio)))); max-height: 100%; aspect-ratio: var(--ratio); opacity: 0; visibility: hidden; z-index: 3`,
     ".showcaseBackdrop": `position: absolute; width: 500%; height: 246%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0) scale(0.88); background-image: url(${classroomBackdrop}); background-position: center; background-size: contain; background-repeat: no-repeat; will-change: transform; z-index: 1`,
-    ".showcaseCloseUpHolder": `position: relative; width: 100%; height: 100%; container-type: inline-size; transform: scale(0.72); will-change: transform; z-index: 2`,
-    ".showcaseLaptop": `position: absolute; width: 128%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0); z-index: 2`,
-    ".showcaseLaptop > svg": `display: block; width: 100%; overflow: visible`,
-    ".showcaseDesk": `position: absolute; width: 184%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0); z-index: 1`,
-    ".showcaseDesk > svg": `display: block; width: 100%`,
-    ".showcaseContent": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background: var(--pageColor); border-radius: 2.11cqw; pointer-events: none; z-index: 3; overflow: clip`,
-    ".showcaseNav": `--bottomPosition: 24px; --navHeight: 50px; --spaceMargin: 8px; position: absolute; box-sizing: border-box; display: flex; gap: 6px; width: var(--navHeight); height: calc(var(--navHeight) + (var(--spaceMargin) * 2)); left: 0; right: 0; bottom: calc(var(--bottomPosition) - var(--spaceMargin)); margin: 0 auto; border-radius: calc(var(--navHeight) / 2); opacity: 0; visibility: hidden; pointer-events: none; overflow: clip; transform: translate3d(0, 30px, 0) scale(0.92); justify-content: center; align-items: center; transition: transform 0.3s cubic-bezier(0.4, 0, 1, 1), width 0.28s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease-in, visibility 0s linear 0.3s; z-index: 5`,
-    ".showcaseNav[show]": `width: min(800px, calc(100% - (var(--bottomPosition) * 2))); opacity: 1; visibility: visible; pointer-events: all; transform: translate3d(0, 0, 0) scale(1); transition: transform 0.78s cubic-bezier(0.22, 2, 0.36, 1), width 0.78s cubic-bezier(0.32, 0.72, 0, 1) 0.08s, opacity 0.28s ease-out, visibility 0s linear 0s`,
-    ".showcaseNavButton": `--scale: 1; position: relative; flex-shrink: 0; width: var(--navHeight); height: var(--navHeight); border-radius: calc(var(--navHeight) / 2)`,
+    ".showcaseCloseUpHolder": `position: relative; width: 100%; height: 100%; container-type: inline-size; z-index: 2`,
+    ".showcaseLaptop": `position: absolute; width: 128%; height: auto; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0) scale(0.72); will-change: transform; z-index: 2`,
+    //".showcaseLaptop > svg": `display: block; width: 100%; overflow: visible`,
+    ".showcaseDesk": `position: absolute; width: 184%; height: auto; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0) scale(0.72); will-change: transform; z-index: 1`,
+    //".showcaseDesk > svg": `display: block; width: 100%`,
+    ".showcaseContent": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background: var(--pageColor); border-radius: 2.11cqw; transform: scale(0.72); will-change: transform; pointer-events: none; z-index: 3; overflow: clip`,
+    ".showcaseNav": `--bottomPosition: 24px; --navHeight: 50px; --spaceMargin: 8px; --gap: 6px; --fullWidth: min(800px, calc(100% - (var(--bottomPosition) * 2))); position: absolute; box-sizing: border-box; display: flex; gap: var(--gap); width: min(100%, 254px); height: calc(var(--navHeight) + (var(--spaceMargin) * 2)); left: 0; right: 0; bottom: calc(var(--bottomPosition) - var(--spaceMargin)); margin: 0 auto; border-radius: calc((var(--navHeight) / 2) + var(--spaceMargin)); opacity: 0; visibility: hidden; pointer-events: none; overflow: clip; transform: translate3d(0, 30px, 0) scale(0.92); justify-content: center; align-items: center; transition: transform 0.3s cubic-bezier(0.4, 0, 1, 1), width 0.28s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease-in, visibility 0s linear 0.3s; z-index: 5`,
+    ".showcaseNav[show]": `width: var(--fullWidth); opacity: 1; visibility: visible; pointer-events: all; transform: translate3d(0, 0, 0) scale(1); transition: transform 0.78s cubic-bezier(0.22, 2, 0.36, 1), width 0.78s cubic-bezier(0.32, 0.72, 0, 1) 0.08s, opacity 0.28s ease-out, visibility 0s linear 0s`,
+    ".showcaseNavButtonArrow": `--scale: 1; position: relative; flex-shrink: 0; width: var(--navHeight); height: var(--navHeight); border-radius: calc(var(--navHeight) / 2); transition: opacity .2s`,
+    ".showcaseNavButtonArrow:active": `--scale: .94 !important`,
+    ".showcaseNavButtonArrow > div": `position: absolute; display: flex; width: 34px; height: 34px; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--scale)); background: var(--pageColor); box-shadow: var(--darkShadow); border-radius: 17px; justify-content: center; align-items: center; transition: .2s`,
+    ".showcaseNavButtonArrow > div > svg": `width: 80%; height: 80%`,
+    ".showcaseNavButtonsContainer": `box-sizing: border-box; display: flex; flex: 1; height: var(--navHeight); padding: 0 4px; background: var(--pageColor); box-shadow: var(--darkShadow); border-radius: calc(var(--navHeight) / 2); align-items: center; overflow: auto`,
+    ".showcaseNavButton": `--scale: 1; position: relative; box-sizing: border-box; flex-shrink: 0; height: var(--navHeight); padding: 0; border-radius: calc(var(--navHeight) / 2)`,
     ".showcaseNavButton:active": `--scale: .94 !important`,
-    ".showcaseNavButton > div": `position: absolute; display: flex; width: 40px; height: 40px; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--scale)); background: var(--pageColor); box-shadow: var(--darkShadow); border-radius: 20px; justify-content: center; align-items: center; transition: .2s`,
-    ".showcaseNavButton > div > svg": `width: 80%; height: 80%`,
-    ".showcaseNavButtons": `flex: 1; height: var(--navHeight); background: var(--pageColor); box-shadow: var(--darkShadow); border-radius: calc(var(--navHeight) / 2)`,
+    ".showcaseNavButton > div": `display: flex; padding: 6px 10px; margin: 0 4px; transform: scale(var(--scale)); background: var(--pageColor); box-shadow: inset var(--darkShadow); border-radius: 20px; justify-content: center; align-items: center; font-size: 18px; font-weight: 600; transition: .2s`,
+    ".showcaseNavButton[selected] > div": `padding: 8px 12px !important; margin: 0 2px !important; background: var(--theme); color: #fff; box-shadow: var(--darkShadow) !important`,
 
     ".purposeTrack": `position: relative; width: 100%; height: fit-content; z-index: 2`,
     ".purposeSticky": `position: sticky; top: 0; left: 0; width: 100%; height: fit-content; visibility: hidden; pointer-events: none`,
@@ -198,6 +209,10 @@ export class Frame {
   baseScreenH = 1;
   baseScreenR = 0;
   exitScale = 1;
+  laptopRasterScale = 1;
+  deskRasterScale = 1;
+
+  MAX_HARDWARE_WIDTH_PX = 4096; // Prevents oversized GPU textures on ultrawide monitors
 
   floatingManager = null;
   waveManager = null;
@@ -324,7 +339,13 @@ export class Frame {
     // Laptop + desk + demo screen scale in (0.72 -> 1), hold at 1 during dwell, then grow past viewport corners:
     let enterScale = 0.72 + 0.28 * p;
     let closeUpScale = q > 0 ? enterScale * Math.pow(this.exitScale, q) : enterScale;
-    this.showcaseCloseUpHolder.style.transform = `scale(${closeUpScale})`;
+
+    // Divide by each image's pre-sized factor so they scale DOWN toward 1 instead of UP past 1:
+    let laptopScale = closeUpScale / this.laptopRasterScale;
+    let deskScale = closeUpScale / this.deskRasterScale;
+    this.showcaseLaptop.style.transform = `translate3d(-50%, -50%, 0) scale(${laptopScale})`;
+    this.showcaseDesk.style.transform = `translate3d(-50%, -50%, 0) scale(${deskScale})`;
+    this.showcaseContent.style.transform = `scale(${closeUpScale})`;
 
     // Hardware gently fades over the final stretch of zoom-out so exit is seamless:
     //let hardwareOpacity = 1 - Math.min(Math.max((q - 0.6) / 0.4, 0), 1);
@@ -524,6 +545,12 @@ export class Frame {
     let flatW = Math.max(1, this.baseScreenW - this.baseScreenR * 2);
     let flatH = Math.max(1, this.baseScreenH - this.baseScreenR * 2);
     this.exitScale = Math.max(this.vw / flatW, this.vh / flatH);
+
+    // Pre-size laptop & desk to their zoomed-out dimensions so both SVGs rasterize sharp and scale down:
+    this.laptopRasterScale = Math.max(1, Math.min(this.exitScale, this.MAX_HARDWARE_WIDTH_PX / Math.max(1, this.baseScreenW * 1.28)));
+    this.deskRasterScale = Math.max(1, Math.min(this.exitScale, this.MAX_HARDWARE_WIDTH_PX / Math.max(1, this.baseScreenW * 1.84)));
+    this.showcaseLaptop.style.width = `${128 * this.laptopRasterScale}%`;
+    this.showcaseDesk.style.width = `${184 * this.deskRasterScale}%`;
   }
 
   updateConnectLogin() {

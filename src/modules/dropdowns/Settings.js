@@ -1,7 +1,7 @@
 import { account, sendRequest } from "@/crucial";
 
 export class Frame {
-  maxHeight = 500;
+  //maxHeight = 500;
   html = `
   <div class="aManageHolder">
     <div class="aManageAccount">

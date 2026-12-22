@@ -75,16 +75,16 @@ export class Frame {
         </div>
       </div>
       <div class="showcaseNav">
-        <button class="showcaseNavButtonArrow" title="Previous Showcase" disabled><div>${backArrowIcon}</div></button>
+        <button class="showcaseNavButtonArrow" back title="Previous Showcase" disabled><div>${backArrowIcon}</div></button>
         <div class="showcaseNavButtonsContainer hideScroll">
-          <button class="showcaseNavButton" selected><div>Annotation</div></button>
+          <button class="showcaseNavButton"><div>Annotation</div></button>
           <button class="showcaseNavButton"><div>Discussion</div></button>
           <button class="showcaseNavButton"><div>Socratic Seminar</div></button>
           <button class="showcaseNavButton"><div>Brainstorming</div></button>
           <button class="showcaseNavButton"><div>Notetaking</div></button>
           <button class="showcaseNavButton"><div>Diagramming</div></button>
         </div>
-        <button class="showcaseNavButtonArrow" title="Next Showcase"><div>${nextArrowIcon}</div></button>
+        <button class="showcaseNavButtonArrow" next title="Next Showcase"><div>${nextArrowIcon}</div></button>
       </div>
     </div>
     <div class="overviewContent">
@@ -161,17 +161,17 @@ export class Frame {
     ".showcaseDesk": `position: absolute; width: 184%; height: auto; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0) scale(0.72); will-change: transform; z-index: 1`,
     //".showcaseDesk > svg": `display: block; width: 100%`,
     ".showcaseContent": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background: var(--pageColor); border-radius: 2.11cqw; transform: scale(0.72); pointer-events: none; z-index: 3; overflow: clip`,
-    ".showcaseNav": `--bottomPosition: 24px; --navHeight: 50px; --spaceMargin: 8px; --gap: 6px; --fullWidth: min(800px, calc(100% - (var(--bottomPosition) * 2))); position: absolute; box-sizing: border-box; display: flex; gap: var(--gap); width: min(100%, 254px); height: calc(var(--navHeight) + (var(--spaceMargin) * 2)); left: 0; right: 0; bottom: calc(var(--bottomPosition) - var(--spaceMargin)); margin: 0 auto; border-radius: calc((var(--navHeight) / 2) + var(--spaceMargin)); opacity: 0; visibility: hidden; pointer-events: none; overflow: clip; transform: translate3d(0, 30px, 0) scale(0.92); justify-content: center; align-items: center; transition: transform 0.3s cubic-bezier(0.4, 0, 1, 1), width 0.28s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease-in, visibility 0s linear 0.3s; z-index: 5`,
+    ".showcaseNav": `--maxWidth: 939px; --bottomPosition: 24px; --navHeight: 50px; --spaceMargin: 8px; --gap: 6px; --fullWidth: min(var(--maxWidth), calc(100% - (var(--bottomPosition) * 2))); position: absolute; box-sizing: border-box; display: flex; gap: var(--gap); width: min(100%, 254px); height: calc(var(--navHeight) + (var(--spaceMargin) * 2)); left: 0; right: 0; bottom: calc(var(--bottomPosition) - var(--spaceMargin)); margin: 0 auto; border-radius: calc((var(--navHeight) / 2) + var(--spaceMargin)); opacity: 0; visibility: hidden; pointer-events: none; overflow: clip; transform: translate3d(0, 30px, 0) scale(0.92); justify-content: center; align-items: center; transition: transform 0.3s cubic-bezier(0.4, 0, 1, 1), width 0.28s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease-in, visibility 0s linear 0.3s; z-index: 5`,
     ".showcaseNav[show]": `width: var(--fullWidth); opacity: 1; visibility: visible; pointer-events: all; transform: translate3d(0, 0, 0) scale(1); transition: transform 0.78s cubic-bezier(0.22, 2, 0.36, 1), width 0.78s cubic-bezier(0.32, 0.72, 0, 1) 0.08s, opacity 0.28s ease-out, visibility 0s linear 0s`,
     ".showcaseNavButtonArrow": `--scale: 1; position: relative; flex-shrink: 0; width: var(--navHeight); height: var(--navHeight); border-radius: calc(var(--navHeight) / 2); transition: opacity .2s`,
     ".showcaseNavButtonArrow:active": `--scale: .94 !important`,
-    ".showcaseNavButtonArrow > div": `position: absolute; display: flex; width: 34px; height: 34px; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--scale)); background: var(--pageColor); box-shadow: var(--darkShadow); border-radius: 17px; justify-content: center; align-items: center; transition: .2s`,
+    ".showcaseNavButtonArrow > div": `position: absolute; display: flex; width: 34px; height: 34px; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--scale)); background: var(--pageColor); box-shadow: var(--darkShadow); border-radius: 18px; justify-content: center; align-items: center; transition: .2s`,
     ".showcaseNavButtonArrow > div > svg": `width: 80%; height: 80%`,
-    ".showcaseNavButtonsContainer": `box-sizing: border-box; display: flex; flex: 1; height: var(--navHeight); padding: 0 4px; background: var(--pageColor); box-shadow: var(--darkShadow); border-radius: calc(var(--navHeight) / 2); align-items: center; overflow-x: auto; overflow-y: clip`,
+    ".showcaseNavButtonsContainer": `box-sizing: border-box; display: flex; flex: 1; height: var(--navHeight); padding: 0 5px; background: var(--pageColor); box-shadow: var(--darkShadow); border-radius: calc(var(--navHeight) / 2); align-items: center; overflow-x: auto; overflow-y: clip`,
     ".showcaseNavButton": `--scale: 1; position: relative; box-sizing: border-box; flex-shrink: 0; height: var(--navHeight); padding: 0; border-radius: calc(var(--navHeight) / 2)`,
-    ".showcaseNavButton:active": `--scale: .94 !important`,
-    ".showcaseNavButton > div": `display: flex; padding: 6px 10px; margin: 0 4px; transform: scale(var(--scale)); background: var(--pageColor); box-shadow: inset var(--darkShadow); border-radius: 20px; justify-content: center; align-items: center; font-size: 18px; font-weight: 600; transition: .2s`,
-    ".showcaseNavButton[selected] > div": `padding: 8px 12px !important; margin: 0 2px !important; background: var(--theme); color: #fff; box-shadow: var(--darkShadow) !important`,
+    ".showcaseNavButton:active": `--scale: .98 !important`,
+    ".showcaseNavButton > div": `display: flex; padding: 6px 10px; margin: 0 4px; transform: scale(var(--scale)); background: var(--pageColor); box-shadow: inset var(--lightShadow); border-radius: 20px; justify-content: center; align-items: center; font-size: 16px; font-weight: 600; transition: .2s`,
+    ".showcaseNavButton[selected] > div": `padding: 8px 12px !important; margin: 0 2px !important; background: var(--theme); color: #fff; box-shadow: var(--lightShadow) !important`,
 
     ".purposeTrack": `position: relative; width: 100%; height: fit-content; z-index: 2`,
     ".purposeSticky": `position: sticky; top: 0; left: 0; width: 100%; height: fit-content; visibility: hidden; pointer-events: none`,
@@ -419,6 +419,41 @@ export class Frame {
     this.purposeContent.style.clipPath = `inset(${insetY.toFixed(2)}px ${insetX.toFixed(2)}px calc(100% - ${localBottom.toFixed(2)}px) ${insetX.toFixed(2)}px round ${localR.toFixed(2)}px)`;
   }
 
+  updateShowcaseNavigation(button) {
+    if (button == null) {
+      return;
+    }
+
+    let containerRect = this.showcaseNavButtonsContainer.getBoundingClientRect();
+    let buttonRect = button.getBoundingClientRect();
+    this.showcaseNavButtonsContainer.scrollTo({
+      left: this.showcaseNavButtonsContainer.scrollLeft + (buttonRect.left - containerRect.left) - (containerRect.width / 2) + (buttonRect.width / 2),
+      behavior: "smooth"
+    });
+
+    if (this.currentShowcaseNavButton == button) {
+      return;
+    } else if (this.currentShowcaseNavButton != null) {
+      this.currentShowcaseNavButton.removeAttribute("selected");
+    }
+
+    this.currentShowcaseNavButton = button;
+    button.setAttribute("selected", "");
+
+    if (button.previousElementSibling != null) {
+      this.showcaseNavButtonArrowBack.removeAttribute("disabled");
+    } else {
+      this.showcaseNavButtonArrowBack.setAttribute("disabled", "");
+    }
+    if (button.nextElementSibling != null) {
+      this.showcaseNavButtonArrowNext.removeAttribute("disabled");
+    } else {
+      this.showcaseNavButtonArrowNext.setAttribute("disabled", "");
+    }
+
+    // TODO: Update editor in displayed laptop screen!
+  }
+
   wakeScrollRAF() {
     if (this.scrollRAF == null) {
       this.scrollRAF = requestAnimationFrame((now) => this.scrollRefresh(now));
@@ -612,6 +647,9 @@ export class Frame {
     this.showcaseDesk = this.showcaseCloseUpHolder.querySelector(".showcaseDesk");
     this.showcaseContent = this.showcaseCloseUpHolder.querySelector(".showcaseContent");
     this.showcaseNav = this.sticky.querySelector(".showcaseNav");
+    this.showcaseNavButtonsContainer = this.showcaseNav.querySelector(".showcaseNavButtonsContainer");
+    this.showcaseNavButtonArrowBack = this.showcaseNav.querySelector(".showcaseNavButtonArrow[back]");
+    this.showcaseNavButtonArrowNext = this.showcaseNav.querySelector(".showcaseNavButtonArrow[next]");
 
     this.purposeTrack = this.section.querySelector(".purposeTrack");
     this.purposeSticky = this.purposeTrack.querySelector(".purposeSticky");
@@ -645,6 +683,25 @@ export class Frame {
 
     // Setup surround elements:
     this.setFrame(import("../showcase/SurroundElements"), this.overviewSurroundElements);
+
+    // Handle showcase DEMO button switcher:
+    this.showcaseNavButtonsContainer.addEventListener("click", (event) => {
+      let button = event.target.closest(".showcaseNavButton");
+      if (button != null) {
+        this.updateShowcaseNavigation(button);
+      }
+    });
+    this.showcaseNavButtonArrowBack.addEventListener("click", () => {
+      if (this.currentShowcaseNavButton != null) {
+        this.updateShowcaseNavigation(this.currentShowcaseNavButton.previousElementSibling);
+      }
+    });
+    this.showcaseNavButtonArrowNext.addEventListener("click", () => {
+      if (this.currentShowcaseNavButton != null) {
+        this.updateShowcaseNavigation(this.currentShowcaseNavButton.nextElementSibling);
+      }
+    });
+    this.updateShowcaseNavigation(this.showcaseNavButtonsContainer.firstElementChild);
 
     // Handle Resize & Initial Bounds:
     this.parent.pipeline.subscribe("showcaseResize", "resize", () => {

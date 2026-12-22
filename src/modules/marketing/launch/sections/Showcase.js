@@ -75,13 +75,13 @@ export class Frame {
         </div>
       </div>
       <div class="showcaseNav">
-        <button class="showcaseNavButtonArrow" title="Previous Showcase"><div>${backArrowIcon}</div></button>
+        <button class="showcaseNavButtonArrow" title="Previous Showcase" disabled><div>${backArrowIcon}</div></button>
         <div class="showcaseNavButtonsContainer hideScroll">
           <button class="showcaseNavButton" selected><div>Annotation</div></button>
           <button class="showcaseNavButton"><div>Discussion</div></button>
           <button class="showcaseNavButton"><div>Socratic Seminar</div></button>
-          <button class="showcaseNavButton"><div>Notetaking</div></button>
           <button class="showcaseNavButton"><div>Brainstorming</div></button>
+          <button class="showcaseNavButton"><div>Notetaking</div></button>
           <button class="showcaseNavButton"><div>Diagramming</div></button>
         </div>
         <button class="showcaseNavButtonArrow" title="Next Showcase"><div>${nextArrowIcon}</div></button>

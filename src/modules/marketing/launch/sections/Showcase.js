@@ -126,16 +126,16 @@ export class Frame {
     ".section": `position: relative; display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; height: fit-content; min-height: 100vh; min-height: 100dvh; overflow-x: clip`,
     ".sticky, .overviewContent, .purposeTrack": `grid-area: 1 / 1; pointer-events: none`,
 
-    ".sticky": `position: sticky; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); place-items: center; container-type: size; width: 100%; height: 100vh; height: 100dvh; left: 0; top: 0; background: var(--hover); overflow: clip; z-index: 1`,
-    ".overviewBackdrop": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background: var(--pageColor); will-change: opacity; z-index: 1`,
+    ".sticky": `position: sticky; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); place-items: center; width: 100%; height: 100vh; height: 100dvh; left: 0; top: 0; background: var(--hover); overflow: clip; z-index: 1`,
+    ".overviewBackdrop": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background: var(--pageColor); z-index: 1`,
     ".overviewBackdrop:after": `content: ""; position: absolute; width: 100%; height: 100%; left: 0; top: 0; background-image: url(${blurBackdrop}); background-position: center; background-size: cover; opacity: .3`,
-    ".overviewCenterBackground": `position: absolute; max-width: var(--maxContentWidth); left: 0; top: 0; transform: translate3d(-50%, -50%, 0); will-change: transform; z-index: 2`,
-    ".overviewCenterBackground > .gradientA": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background: radial-gradient(var(--pageColor) 40%, transparent 60%); will-change: opacity`,
-    ".overviewCenterBackground > .gradientB": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background: radial-gradient(var(--hover) 40%, transparent 60%); opacity: 0; will-change: opacity`,
-    ".overviewCenterBackground > .background": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background-image: var(--dotsBackground); background-size: 24px 24px; background-position: center; -webkit-mask-image: radial-gradient(black 20%, transparent 50%); mask-image: radial-gradient(black 30%, transparent 60%); opacity: 0.04; transform: translate3d(0, 0, 0); will-change: opacity, transform`,
+    ".overviewCenterBackground": `position: absolute; max-width: var(--maxContentWidth); left: 0; top: 0; transform: translate3d(-50%, -50%, 0); z-index: 2`,
+    ".overviewCenterBackground > .gradientA": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background: radial-gradient(var(--pageColor) 40%, transparent 60%)`,
+    ".overviewCenterBackground > .gradientB": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background: radial-gradient(var(--hover) 40%, transparent 60%); opacity: 0`,
+    ".overviewCenterBackground > .background": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background-image: var(--dotsBackground); background-size: 24px 24px; background-position: center; -webkit-mask-image: radial-gradient(black 20%, transparent 50%); mask-image: radial-gradient(black 30%, transparent 60%); opacity: 0.04; transform: translate3d(0, 0, 0)`,
     ".overviewSurroundElements": `position: absolute; width: var(--maxContentWidth); height: 100%; max-height: 800px; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 4; overflow: clip`,
 
-    ".overviewContent": `position: relative; box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: fit-content; min-height: 100vh; min-height: 100dvh; padding-top: var(--scrollOffset); justify-content: center; align-items: center; z-index: 3; will-change: opacity`,
+    ".overviewContent": `position: relative; box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: fit-content; min-height: 100vh; min-height: 100dvh; padding-top: var(--scrollOffset); justify-content: center; align-items: center; z-index: 3`,
     ".centerContent": `position: relative; box-sizing: border-box; display: flex; flex-direction: column; width: 100%; max-width: 700px; padding: 8px; align-items: center; pointer-events: all`,
     ".headerSloganTop": `width: 100%; height: auto; font-family: var(--font); font-size: 28px; fill: var(--textColor); font-weight: 500; letter-spacing: 0.06em`,
     ".headerSloganBottom": `font-family: var(--playfulFont); font-size: clamp(40px, 10cqi, 76px); color: var(--theme); letter-spacing: 0.04em; cursor: none`,
@@ -152,7 +152,7 @@ export class Frame {
     ".headerPrice": `margin-top: 24px; font-size: 16px; line-height: 150%; text-wrap: balance`,
     ".headerPrice b": `color: var(--theme); font-weight: 700`,
 
-    ".showcaseRig": `--ratio: 626 / 402; --maxWidth: 740px; position: relative; width: calc(100% - 32px); max-width: min(var(--maxWidth), max(120px, calc((100cqh - (var(--scrollOffset) * 2)) * var(--ratio)))); max-height: 100%; aspect-ratio: var(--ratio); opacity: 0; visibility: hidden; z-index: 3`,
+    ".showcaseRig": `--ratio: 626 / 402; --maxWidth: 740px; position: relative; width: calc(100% - 32px); max-width: min(var(--maxWidth), max(120px, calc((100dvh - (var(--scrollOffset) * 2)) * var(--ratio)))); max-height: 100%; aspect-ratio: var(--ratio); visibility: hidden; z-index: 3`,
     ".showcaseBackdrop": `position: absolute; width: 500%; height: 246%; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0) scale(0.88); background-image: url(${classroomBackdrop}); background-position: center; background-size: contain; background-repeat: no-repeat; z-index: 1`,
     ".showcaseCloseUpHolder": `position: relative; width: 100%; height: 100%; container-type: inline-size; z-index: 2`,
     ".showcaseLaptop": `position: absolute; width: 128%; height: auto; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0) scale(0.72); z-index: 2`,
@@ -235,6 +235,16 @@ export class Frame {
     this.applyShowcase();
   }
 
+  setOverviewWillChange(active) {
+    let opacityVal = active ? "opacity" : "auto";
+    this.overviewBackdrop.style.willChange = opacityVal;
+    this.overviewContent.style.willChange = opacityVal;
+    this.gradientA.style.willChange = opacityVal;
+    this.gradientB.style.willChange = opacityVal;
+    this.overviewCenterBackground.style.willChange = active ? "transform" : "auto";
+    this.dotsBackground.style.willChange = active ? "opacity, transform" : "auto";
+  }
+
   applyOverviewOpacity() {
     let opacity = this.overviewOpacity;
     let hidden = opacity <= 0.005;
@@ -245,6 +255,7 @@ export class Frame {
       this.overviewBackdrop.style.visibility = vis;
       this.overviewCenterBackground.style.visibility = vis;
       this.overviewContent.style.visibility = vis;
+      this.setOverviewWillChange(!hidden);
       if (this.waveManager != null) {
         this.waveManager.setPaused(hidden);
       }
@@ -340,11 +351,11 @@ export class Frame {
       this.setShowcaseWillChange(true);
     }
 
-    this.showcaseRig.style.opacity = p * p;
+    let rigOpacity = p * p;
 
     // Classroom backdrop zooms slower for depth and fades out during Stage 3:
     let backdropScale = (0.88 + 0.12 * p) * (1 + 0.45 * q);
-    let backdropOpacity = 1 - Math.min(q / 0.85, 1);
+    let backdropOpacity = rigOpacity * (1 - Math.min(q / 0.85, 1));
     this.showcaseBackdrop.style.transform = `translate3d(-50%, -50%, 0) scale(${backdropScale})`;
     this.showcaseBackdrop.style.opacity = backdropOpacity;
 
@@ -358,6 +369,11 @@ export class Frame {
     this.showcaseLaptop.style.transform = `translate3d(-50%, -50%, 0) scale(${laptopScale})`;
     this.showcaseDesk.style.transform = `translate3d(-50%, -50%, 0) scale(${deskScale})`;
     this.showcaseContent.style.transform = `scale(${closeUpScale})`;
+
+    // Fade children directly to avoid allocating a giant group-opacity RenderPass on .showcaseRig:
+    this.showcaseLaptop.style.opacity = rigOpacity;
+    this.showcaseDesk.style.opacity = rigOpacity;
+    this.showcaseContent.style.opacity = rigOpacity;
 
     // Hardware gently fades over the final stretch of zoom-out so exit is seamless:
     //let hardwareOpacity = 1 - Math.min(Math.max((q - 0.6) / 0.4, 0), 1);
@@ -593,14 +609,23 @@ export class Frame {
     let flatH = Math.max(1, this.baseScreenH - this.baseScreenR * 2);
     this.exitScale = Math.max(this.vw / flatW, this.vh / flatH);
 
-    // Divide by DPR so texture size tracks actual zoomed CSS pixels across all devices (capped for ultrawides):
+    // Round up to 0.25 steps so minor URL-bar height shifts don't re-rasterize SVGs mid-scroll:
     let dpr = Math.max(1, window.devicePixelRatio || 1);
     let targetScale = this.exitScale / dpr;
     let maxCssW = this.MAX_HARDWARE_PHYS_PX / dpr;
-    this.laptopRasterScale = Math.max(1, Math.min(targetScale, maxCssW / Math.max(1, this.baseScreenW * 1.28)));
-    this.deskRasterScale = Math.max(1, Math.min(targetScale, maxCssW / Math.max(1, this.baseScreenW * 1.84)));
-    this.showcaseLaptop.style.width = `${128 * this.laptopRasterScale}%`;
-    this.showcaseDesk.style.width = `${184 * this.deskRasterScale}%`;
+    let maxLaptopScale = Math.max(1, maxCssW / Math.max(1, this.baseScreenW * 1.28));
+    let maxDeskScale = Math.max(1, maxCssW / Math.max(1, this.baseScreenW * 1.84));
+    this.laptopRasterScale = Math.min(maxLaptopScale, Math.max(1, Math.ceil(targetScale * 4) / 4));
+    this.deskRasterScale = Math.min(maxDeskScale, Math.max(1, Math.ceil(targetScale * 4) / 4));
+
+    let laptopWidth = `${128 * this.laptopRasterScale}%`;
+    let deskWidth = `${184 * this.deskRasterScale}%`;
+    if (this.showcaseLaptop.style.width !== laptopWidth) {
+      this.showcaseLaptop.style.width = laptopWidth;
+    }
+    if (this.showcaseDesk.style.width !== deskWidth) {
+      this.showcaseDesk.style.width = deskWidth;
+    }
   }
 
   updateConnectLogin() {

@@ -55,6 +55,9 @@ import classroomBackdrop from "@assets/marketing/launch/showcase/backgrounds/cla
 import laptopModel from "@assets/marketing/launch/showcase/laptop.svg?no-inline";
 import deskModel from "@assets/marketing/launch/showcase/desk.svg?no-inline";
 
+import starPenDrawing from "@assets/marketing/launch/showcase/drawings/star.svg?raw";
+import smilePenDrawing from "@assets/marketing/launch/showcase/drawings/smile.svg?raw";
+
 export class Frame {
   html = `
   <section class="section">
@@ -109,6 +112,17 @@ export class Frame {
     <div class="purposeTrack">
       <div class="purposeSticky">
         <div class="purposeContent">
+          <div class="purposeBackground"></div>
+          <div class="purposeHeader">
+            <div class="purposeHeaderVisuals">
+              <div class="purposeHeaderVisual">${starPenDrawing}</div>
+              <div class="purposeHeaderVisual">${smilePenDrawing}</div>
+            </div>
+            <div class="purposeHeaderContent">
+              <div class="purposeHeaderContentTitle">A simple canvas for <span></span></div>
+              <div class="purposeHeaderContentDetail">Designed to elevate your lessons without changing how you teach.</div>
+            </div>
+          </div>
           <div class="purposeTestBox">
             <div>Top of Section 3 (0px)</div>
             <div>Middle of Section 3 (1000px)</div>
@@ -175,8 +189,19 @@ export class Frame {
 
     ".purposeTrack": `position: relative; width: 100%; height: fit-content; z-index: 2`,
     ".purposeSticky": `position: sticky; top: 0; left: 0; width: 100%; height: fit-content; visibility: hidden; pointer-events: none`,
-    ".purposeContent": `position: relative; width: 100%; min-height: 100vh; min-height: 100dvh; opacity: 0`,
+    ".purposeContent": `position: relative; box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-height: 100vh; min-height: 100dvh; padding-top: var(--scrollOffset); background: var(--pageColor); opacity: 0; align-items: center`,
     ".purposeSpacer": `width: 100%; height: 0px`,
+    ".purposeBackground": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background-image: var(--dotsBackground); background-size: 24px 24px; background-position: center; opacity: 0.04; z-index: 1`,
+    ".purposeHeader": `--switch: 800px; --w: calc((100vw - var(--switch)) * 2000); --svgSize: 100px; --visualPad: 32px; --visualSize: calc(var(--svgSize) + (var(--visualPad) * 2)); --gap: 24px; --titleMax: 850px; position: relative; display: flex; flex-direction: column; width: 100%; max-width: var(--maxContentWidth); min-height: var(--visualSize); margin-top: 24px; align-items: center; z-index: 2`,
+    ".purposeHeaderVisuals": `position: absolute; top: 0; left: 50%; transform: translateX(-50%); display: flex; width: 100%; max-width: calc(var(--titleMax) + ((var(--visualSize) + var(--gap)) * 2)); height: var(--visualSize); justify-content: center; align-items: center; gap: clamp(0px, var(--w), calc(100% - (var(--visualSize) * 2))); pointer-events: none`,
+    ".purposeHeaderVisual": `box-sizing: border-box; display: flex; flex-shrink: 0; width: var(--visualSize); height: var(--visualSize); padding: var(--visualPad); justify-content: center; align-items: center`,
+    ".purposeHeaderVisual > svg": `width: var(--svgSize); height: var(--svgSize)`,
+    ".purposeHeaderVisual:first-child > svg": `transform: rotateZ(-10deg)`,
+    ".purposeHeaderVisual:last-child > svg": `transform: rotateZ(10deg)`,
+    ".purposeHeaderContent": `box-sizing: border-box; display: flex; flex-direction: column; width: 100%; padding-top: clamp(0px, calc(var(--visualSize) - var(--w)), var(--visualSize)); align-items: center`,
+    ".purposeHeaderContentTitle": `box-sizing: border-box; width: 100%; max-width: calc(var(--titleMax) + ((var(--visualSize) + var(--gap)) * 2)); padding-inline: clamp(16px, var(--w), calc(var(--visualSize) + var(--gap))); font-size: 32px; font-weight: 500; letter-spacing: 0.06em; text-wrap: balance`,
+    ".purposeHeaderContentTitle > span": `font-family: var(--playfulFont); font-size: 46px; color: var(--theme); letter-spacing: 0.02em; cursor: none`,
+    ".purposeHeaderContentDetail": `box-sizing: border-box; width: 100%; padding-inline: 16px; margin: 16px 0; font-size: 18px; line-height: 150%; text-wrap: balance`,
     ".purposeTestBox": `box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 2000px; padding: var(--scrollOffset) 0; justify-content: space-between; align-items: center; background: var(--pageColor)`
   };
 
@@ -256,9 +281,6 @@ export class Frame {
       this.overviewCenterBackground.style.visibility = vis;
       this.overviewContent.style.visibility = vis;
       this.setOverviewWillChange(!hidden);
-      if (this.waveManager != null) {
-        this.waveManager.setPaused(hidden);
-      }
     }
     if (hidden) return;
 
@@ -645,9 +667,9 @@ export class Frame {
 
   updateTheme() {
     if (getTheme() != "dark") {
-      this.overviewCenterBackground.style.setProperty("--dotsBackground", "url(" + dotsblackBackdrop + ")");
+      this.section.style.setProperty("--dotsBackground", "url(" + dotsblackBackdrop + ")");
     } else {
-      this.overviewCenterBackground.style.setProperty("--dotsBackground", "url(" + dotswhiteBackdrop + ")");
+      this.section.style.setProperty("--dotsBackground", "url(" + dotswhiteBackdrop + ")");
     }
   }
 
@@ -689,6 +711,9 @@ export class Frame {
     this.waveManager.add(this.headerSloganBottom, "Everyone's Desk", {
       maxWeight: 800,
       waveOnStart: true
+    });
+    this.waveManager.add(this.purposeContent.querySelector(".purposeHeaderContentTitle > span"), "Collaborative Joy", {
+      maxWeight: 800
     });
 
     // Listen once for SurroundElements' FloatingElements manager BEFORE calling setFrame:

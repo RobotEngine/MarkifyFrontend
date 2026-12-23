@@ -101,7 +101,7 @@ export class Frame {
           </text>
         </svg>
         <div class="headerSloganBottom"></div>
-        <div class="detailText">Markify brings every student onto a shared, real-time whiteboard. Give your class the freedom to collaborate while keeping full control over your lesson.</div>
+        <div class="detailText">Markify brings every student onto a shared, real-time whiteboard. Give your class the freedom to collaborate while you keep full control over the lesson.</div>
         <div class="actionButtonHolder">
           <button class="openDashboard largeButton" openpage="app/dashboard"><div>Open Markify</div></button>
           <button class="openJoin largeButton" openpage="app/join">Join Lesson<img src="../images/tooltips/link.svg"></button>

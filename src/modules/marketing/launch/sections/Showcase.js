@@ -58,6 +58,11 @@ import deskModel from "@assets/marketing/launch/showcase/desk.svg?no-inline";
 import starPenDrawing from "@assets/marketing/launch/showcase/drawings/star.svg?raw";
 import smilePenDrawing from "@assets/marketing/launch/showcase/drawings/smile.svg?raw";
 
+import accessibilityImage from "@assets/marketing/launch/showcase/images/accessibility.png?no-inline";
+import collaboration1Image from "@assets/marketing/launch/showcase/images/collaboration1.png?no-inline";
+import collaboration2Image from "@assets/marketing/launch/showcase/images/collaboration2.png?no-inline";
+import interactivityImage from "@assets/marketing/launch/showcase/images/interactivity.png?no-inline";
+
 export class Frame {
   html = `
   <section class="section">
@@ -123,11 +128,43 @@ export class Frame {
               <div class="purposeHeaderContentDetail">Designed to elevate your lessons without changing how you teach.</div>
             </div>
           </div>
-          <div class="purposeTestBox">
-            <div>Top of Section 3 (0px)</div>
-            <div>Middle of Section 3 (1000px)</div>
-            <div>Bottom of Section 3 (2000px)</div>
+          <div class="purposePageHolder">
+            <div class="purposePage" style="--themeColorRGB: var(--redRGB)">
+              <div class="purposePageTitle">Accessibility</div>
+              <div class="purposePageSlogan">Every desk gets a front-row seat.</div>
+              <div class="purposePageImage">
+                <img src="${accessibilityImage}" />
+              </div>
+              <div class="purposePageSticky">
+                <div class="purposePageStickyContent">Give every student an instant, clear view of the board right on their screen—regardless of where they're at in the room.</div>
+                <div class="purposePageStickySignature">Chris</div>
+              </div>
+            </div>
+            <div class="purposePage" style="--themeColorRGB: var(--blueRGB)">
+              <div class="purposePageTitle">Collaboration</div>
+              <div class="purposePageSlogan">Active participation, without the chaos.</div>
+              <div class="purposePageImage">
+                <img src="${collaboration1Image}" />
+                <img src="${collaboration2Image}" />
+              </div>
+              <div class="purposePageSticky">
+                <div class="purposePageStickyContent">Run whole-class and group discussions with real-time visibility and granular permission controls.</div>
+                <div class="purposePageStickySignature">Emma</div>
+              </div>
+            </div>
+            <div class="purposePage" style="--themeColorRGB: var(--greenRGB)">
+              <div class="purposePageTitle">Interactivity</div>
+              <div class="purposePageSlogan">Bring lessons to life.</div>
+              <div class="purposePageImage">
+                <img src="${interactivityImage}" />
+              </div>
+              <div class="purposePageSticky">
+                <div class="purposePageStickyContent">Easily add interactivity to static board content. Drop in live widgets, external links, and interactive media onto any whiteboard.</div>
+                <div class="purposePageStickySignature">Jeff</div>
+              </div>
+            </div>
           </div>
+          <div class="purposeFadeOut"></div>
         </div>
       </div>
       <div class="purposeSpacer"></div>
@@ -175,7 +212,7 @@ export class Frame {
     ".showcaseDesk": `position: absolute; width: 184%; height: auto; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0) scale(0.72); will-change: transform; z-index: 1`,
     //".showcaseDesk > svg": `display: block; width: 100%`,
     ".showcaseContent": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background: var(--pageColor); border-radius: 2.11cqw; transform: scale(0.72); pointer-events: none; z-index: 3; overflow: clip`,
-    ".showcaseNav": `--maxWidth: 939px; --bottomPosition: 24px; --navHeight: 50px; --spaceMargin: 8px; --gap: 6px; --fullWidth: min(var(--maxWidth), calc(100% - (var(--bottomPosition) * 2))); position: absolute; box-sizing: border-box; display: flex; gap: var(--gap); width: min(100%, 254px); height: calc(var(--navHeight) + (var(--spaceMargin) * 2)); left: 0; right: 0; bottom: calc(var(--bottomPosition) - var(--spaceMargin)); margin: 0 auto; border-radius: calc((var(--navHeight) / 2) + var(--spaceMargin)); opacity: 0; visibility: hidden; pointer-events: none; overflow: clip; transform: translate3d(0, 30px, 0) scale(0.92); justify-content: center; align-items: center; transition: transform 0.3s cubic-bezier(0.4, 0, 1, 1), width 0.28s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease-in, visibility 0s linear 0.3s; z-index: 5`,
+    ".showcaseNav": `--maxWidth: 939px; --bottomPosition: 24px; --navHeight: 50px; --spaceMargin: 8px; --gap: 6px; --fullWidth: min(var(--maxWidth), calc(100% - (var(--bottomPosition) * 2))); position: absolute; box-sizing: border-box; display: flex; gap: var(--gap); width: min(100%, 244px); height: calc(var(--navHeight) + (var(--spaceMargin) * 2)); left: 0; right: 0; bottom: calc(var(--bottomPosition) - var(--spaceMargin)); margin: 0 auto; border-radius: calc((var(--navHeight) / 2) + var(--spaceMargin)); opacity: 0; visibility: hidden; pointer-events: none; overflow: clip; transform: translate3d(0, 30px, 0) scale(0.92); justify-content: center; align-items: center; transition: transform 0.3s cubic-bezier(0.4, 0, 1, 1), width 0.28s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease-in, visibility 0s linear 0.3s; z-index: 5`,
     ".showcaseNav[show]": `width: var(--fullWidth); opacity: 1; visibility: visible; pointer-events: all; transform: translate3d(0, 0, 0) scale(1); transition: transform 0.78s cubic-bezier(0.22, 2, 0.36, 1), width 0.78s cubic-bezier(0.32, 0.72, 0, 1) 0.08s, opacity 0.28s ease-out, visibility 0s linear 0s`,
     ".showcaseNavButtonArrow": `--scale: 1; position: relative; flex-shrink: 0; width: var(--navHeight); height: var(--navHeight); border-radius: calc(var(--navHeight) / 2); transition: opacity .2s`,
     ".showcaseNavButtonArrow:active": `--scale: .94 !important`,
@@ -202,7 +239,21 @@ export class Frame {
     ".purposeHeaderContentTitle": `box-sizing: border-box; width: 100%; max-width: calc(var(--titleMax) + ((var(--visualSize) + var(--gap)) * 2)); padding-inline: clamp(16px, var(--w), calc(var(--visualSize) + var(--gap))); font-size: clamp(24px, 6cqi, 28px); font-weight: 500; letter-spacing: 0.06em; text-wrap: balance`,
     ".purposeHeaderContentTitle > span": `font-family: var(--playfulFont); font-size: clamp(32px, 10cqi, 38px); color: var(--theme); letter-spacing: 0.02em; cursor: none`,
     ".purposeHeaderContentDetail": `box-sizing: border-box; width: 100%; max-width: calc(var(--titleMax) + ((var(--visualSize) + var(--gap)) * 2)); padding-inline: clamp(16px, var(--w), calc(var(--visualSize) + var(--gap))); margin: 16px 0; font-size: 18px; line-height: 150%; text-wrap: balance`,
-    ".purposeTestBox": `box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 2000px; padding: var(--scrollOffset) 0; justify-content: space-between; align-items: center; background: var(--pageColor)`
+    ".purposePageHolder": `display: flex; flex-wrap: wrap; gap: 24px; width: calc(100% - 64px); max-width: var(--maxContentWidth); margin-top: 24px; justify-content: center; align-items: center; z-index: 2`,
+    ".purposePage": `--themeColor: rgb(var(--themeColorRGB)); --shadow: 0 0 8px 0 rgba(var(--themeColorRGB), .3); position: relative; box-sizing: border-box; display: flex; flex-direction: column; width: 300px; max-width: calc(100vw - 64px); max-width: calc(100dvw - 64px); padding: 16px; align-items: center; background: var(--pageColor); border-radius: 16px; box-shadow: -1px 0px 8px rgba(0, 0, 0, .2)`,
+    ".purposePage:before": `content: ""; position: absolute; width: 100%; height: 100%; left: 0; top: 0; background: var(--themeColor); opacity: .1; border-radius: inherit; z-index: 1`,
+    ".purposePage:after": `content: ""; box-sizing: border-box; position: absolute; width: 100%; height: 100%; left: 0; top: 0; border: solid 4px var(--themeColor); border-radius: inherit; z-index: 1`,
+    ".purposePageTitle": `max-width: 100%; padding: 10px 16px; background: var(--pageColor); box-shadow: inset var(--shadow); border-radius: 26px; font-size: 24px; font-weight: 700; color: var(--themeColor); letter-spacing: 0.04em; z-index: 2`,
+    ".purposePageSlogan": `width: 100%; min-height: 50px; margin-top: 12px; font-size: 20px; font-weight: 600; color: var(--themeColor); line-height: 120%; font-style: italic; text-wrap: balance; align-content: center; z-index: 2`,
+    ".purposePageImage": `box-sizing: border-box; display: flex; gap: 4px; width: 100%; padding: 8px; height: fit-content; margin: 12px 0; background: var(--pageColor); box-shadow: inset var(--shadow); border-radius: 16px; z-index: 2`,
+    ".purposePageImage > img": `flex: 1; min-width: 0; height: 192px; object-fit: cover; border-radius: 4px`,
+    ".purposePageImage > img:first-child": `border-top-left-radius: 8px !important; border-bottom-left-radius: 8px !important`,
+    ".purposePageImage > img:last-child": `border-top-right-radius: 8px !important; border-bottom-right-radius: 8px !important`,
+    ".purposePageSticky": `position: relative; box-sizing: border-box; display: flex; flex-direction: column; width: 214px; max-width: calc(100% - 24px); height: fit-content; min-height: 214px; padding: 16px; margin: 12px; background: var(--pageColor); box-shadow: 0px 0px 8px rgba(0, 0, 0, .2); border-radius: 16px; justify-content: space-between; z-index: 2`,
+    ".purposePageSticky:before": `content: ""; position: absolute; width: 100%; height: 100%; left: 0; top: 0; background: var(--themeColor); opacity: .5; border-radius: inherit; z-index: 1`,
+    ".purposePageStickyContent": `position: relative; width: 100%; height: fit-content; font-family: var(--playfulFont); font-size: 16px; text-align: left; line-height: 160%; z-index: 2`,
+    ".purposePageStickySignature": `position: relative; width: 100%; height: fit-content; margin-top: 8px; font-size: 14px; font-weight: 600; text-align: right; opacity: .5; z-index: 2`,
+    ".purposeFadeOut": `width: 100%; height: 200px; margin-top: auto; background: linear-gradient(0, var(--pageColor), transparent); z-index: 2`,
   };
 
   DOT_BACKGROUND_TILE_SIZE = 24;

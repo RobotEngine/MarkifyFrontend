@@ -51,7 +51,7 @@ class FloatingElement {
     // Phase-based will-change settings
     // false = keep "transform, opacity, filter" promoted while in the hero zone
     // true  = keep "transform, opacity" by default and pre-warm "filter" near the cursor
-    this.prewarmFilterOnly = config.prewarmFilterOnly ?? false;
+    this.prewarmFilterOnly = config.prewarmFilterOnly ?? true;
     this.willChangePadding = config.willChangePadding ?? 150;
     this.willChangeCooldownMs = config.willChangeCooldownMs ?? 600;
     this._filterKeepAliveUntil = 0;
@@ -449,9 +449,10 @@ export class FloatingElements {
     this.onWake = typeof options.onWake === "function" ? options.onWake : null;
 
     // Shared phase-based will-change defaults forwarded to each element
-    this.prewarmFilterOnly = options.prewarmFilterOnly ?? false;
+    this.prewarmFilterOnly = options.prewarmFilterOnly ?? true;
     this.willChangePadding = options.willChangePadding ?? 150;
     this.willChangeCooldownMs = options.willChangeCooldownMs ?? 600;
+    this.scrollLerp = options.scrollLerp ?? 0.14;
 
     // scrollDistance as a multiplier of window.innerHeight (e.g., 0.5 = 50vh, 1 = 100vh)
     this.scrollDistanceVh = options.scrollDistanceVh ?? options.scrollDistance ?? 1;
@@ -472,6 +473,7 @@ export class FloatingElements {
     this.lastRAFTime = null;
     this.sleepTimeoutId = null;
     this.isAwake = false;
+    this.destroyed = false;
 
     if (this.container) {
       this.#initContainer();
@@ -512,6 +514,7 @@ export class FloatingElements {
   }
 
   #canRun() {
+    if (this.destroyed) return false;
     let visibleOrFading = this.isVisible || this.sleepTimeoutId !== null;
     if (!visibleOrFading || !this.isInViewport || this.items.length === 0) {
       return false;
@@ -536,7 +539,7 @@ export class FloatingElements {
     if (!this.pipeline || typeof this.pipeline.subscribe !== "function") return;
 
     this.pipeline.subscribe(this.id, "click_move", ({ event }) => {
-      if (!this.isVisible || !this.isInViewport || this.#allItemsScrolledOut()) return;
+      if (this.destroyed || !this.isVisible || !this.isInViewport || this.#allItemsScrolledOut()) return;
       let x = event?.clientX;
       let y = event?.clientY;
       if (typeof x !== "number" || typeof y !== "number") return;
@@ -549,7 +552,7 @@ export class FloatingElements {
     });
 
     this.pipeline.subscribe(this.id, "click_leave", ({ event }) => {
-      if (this.#allItemsScrolledOut()) return;
+      if (this.destroyed || this.#allItemsScrolledOut()) return;
       if (!event || event.relatedTarget == null) {
         for (let item of this.items) {
           item.clearPointer();
@@ -560,6 +563,7 @@ export class FloatingElements {
 
     if (!this.externalLoop) {
       this.pipeline.subscribe(this.id, "bounds_change", () => {
+        if (this.destroyed) return;
         this.#measure();
         this.#updateScrollProgress();
 
@@ -572,6 +576,7 @@ export class FloatingElements {
     }
 
     this.pipeline.subscribe(this.id, "resize", () => {
+      if (this.destroyed) return;
       this.#measure();
       this.#updateVisibility(false);
       if (!this.externalLoop) {
@@ -611,7 +616,7 @@ export class FloatingElements {
   }
 
   #applyContainerVisibilityStyles(shouldShow, instant = false) {
-    if (!this.container) return;
+    if (!this.container || this.destroyed) return;
 
     if (this.sleepTimeoutId !== null) {
       clearTimeout(this.sleepTimeoutId);
@@ -642,6 +647,7 @@ export class FloatingElements {
     } else {
       this.sleepTimeoutId = setTimeout(() => {
         this.sleepTimeoutId = null;
+        if (this.destroyed) return;
         if (!this.isVisible) {
           for (let item of this.items) {
             item.releaseWillChange();
@@ -729,7 +735,7 @@ export class FloatingElements {
   }
 
   createElement(config = {}) {
-    if (!this.container) return null;
+    if (!this.container || this.destroyed) return null;
 
     let itemConfig = {
       flyToCenter: this.flyToCenter,
@@ -738,6 +744,7 @@ export class FloatingElements {
       prewarmFilterOnly: this.prewarmFilterOnly,
       willChangePadding: this.willChangePadding,
       willChangeCooldownMs: this.willChangeCooldownMs,
+      scrollLerp: this.scrollLerp,
       ...config,
     };
 
@@ -768,16 +775,12 @@ export class FloatingElements {
       return false;
     }
 
-    if (!this.externalLoop) {
-      this.#updateScrollProgress();
-    }
-
     let anyActive = this.#renderFrame(now, dtScale);
     return anyActive || this.sleepTimeoutId !== null;
   }
 
   wake() {
-    if (!this.#canRun()) return;
+    if (this.destroyed || !this.#canRun()) return;
 
     if (this.externalLoop) {
       if (this.onWake != null) {
@@ -802,6 +805,11 @@ export class FloatingElements {
   }
 
   #tick = (now) => {
+    if (this.destroyed || !this.container?.isConnected) {
+      this.destroy();
+      return;
+    }
+
     let dt = this.lastRAFTime == null ? 1 / 60 : Math.min(Math.max((now - this.lastRAFTime) / 1000, 0), 0.05);
     this.lastRAFTime = now;
     let dtScale = Math.min(Math.max(dt * 60, 0.1), 2.0);
@@ -822,6 +830,8 @@ export class FloatingElements {
   }
 
   destroy() {
+    if (this.destroyed) return;
+    this.destroyed = true;
     if (this.sleepTimeoutId !== null) {
       clearTimeout(this.sleepTimeoutId);
       this.sleepTimeoutId = null;

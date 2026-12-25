@@ -27,6 +27,7 @@ class VariableWeightWave {
 
     this.spans = [];
     this.charMetrics = [];
+    this.measureEl = null;
     this.mouse = { localX: -9999, localY: -9999, inRange: false };
     this.waveState = {
       active: false,
@@ -36,6 +37,7 @@ class VariableWeightWave {
       spread: this.options.waveSpread
     };
     this.waveTimerId = null;
+    this.destroyed = false;
 
     this.init();
   }
@@ -49,6 +51,20 @@ class VariableWeightWave {
     }
   }
 
+  #getScale() {
+    let ref = this.measureEl;
+    if (ref == null || !ref.offsetWidth || !ref.offsetHeight) {
+      return { x: 1, y: 1 };
+    }
+    let rect = ref.getBoundingClientRect();
+    let sx = rect.width / ref.offsetWidth;
+    let sy = rect.height / ref.offsetHeight;
+    return {
+      x: sx > 0.001 && Math.abs(sx - 1) > 0.01 ? sx : 1,
+      y: sy > 0.001 && Math.abs(sy - 1) > 0.01 ? sy : 1
+    };
+  }
+
   init() {
     let { minWeight, axis, lockWidth, waveOnStart, waveDelay } = this.options;
 
@@ -57,6 +73,7 @@ class VariableWeightWave {
 
     let fragment = document.createDocumentFragment();
     let tokens = this.text.split(/(\s+)/);
+    let widestWordLen = 0;
 
     tokens.forEach((token) => {
       if (!token) return;
@@ -70,6 +87,11 @@ class VariableWeightWave {
       wordWrap.style.display = "inline-block";
       wordWrap.style.whiteSpace = "nowrap";
       wordWrap.setAttribute("aria-hidden", "true");
+
+      if (token.length > widestWordLen) {
+        widestWordLen = token.length;
+        this.measureEl = wordWrap;
+      }
 
       [...token].forEach((char) => {
         let span = document.createElement("span");
@@ -99,8 +121,10 @@ class VariableWeightWave {
 
     if (waveOnStart == true) {
       let scheduleWave = () => {
+        if (this.destroyed) return;
         this.waveTimerId = window.setTimeout(() => {
           this.waveTimerId = null;
+          if (this.destroyed) return;
           this.doWave();
         }, waveDelay);
       };
@@ -113,9 +137,9 @@ class VariableWeightWave {
   }
 
   doWave({ duration, peakWeight, spread } = {}) {
-    if (this.spans.length < 1 || getComputedStyle(this.element).visibility === "hidden") {
-      return;
-    }
+    if (this.destroyed || this.spans.length < 1) return;
+    let style = getComputedStyle(this.element);
+    if (style.visibility === "hidden" || style.pointerEvents === "none") return;
 
     this.waveState.active = true;
     this.waveState.startTime = performance.now();
@@ -127,7 +151,7 @@ class VariableWeightWave {
   }
 
   updatePointer(clientX, clientY) {
-    if (this.spans.length < 1) return;
+    if (this.destroyed || this.spans.length < 1) return;
 
     // Live viewport rect keeps sticky, scrolling, and unstuck headings in sync automatically
     let elRect = this.element.getBoundingClientRect();
@@ -148,8 +172,9 @@ class VariableWeightWave {
       return;
     }
 
-    // Only check visibility once the pointer is actually near this element
-    if (getComputedStyle(this.element).visibility === "hidden") {
+    // Only check visibility / pointer-events once the pointer is actually near this element
+    let style = getComputedStyle(this.element);
+    if (style.visibility === "hidden" || style.pointerEvents === "none") {
       if (this.mouse.inRange) {
         this.mouse.inRange = false;
         this.wake();
@@ -164,6 +189,7 @@ class VariableWeightWave {
   }
 
   clearPointer() {
+    if (this.destroyed) return;
     if (this.mouse.inRange) {
       this.mouse.inRange = false;
       this.wake();
@@ -171,9 +197,12 @@ class VariableWeightWave {
   }
 
   onResize() {
+    if (this.destroyed) return;
+
     let elRect = this.element.getBoundingClientRect();
     if (!elRect.width && !elRect.height) return;
 
+    let scale = this.#getScale();
     let { maxWeight, axis, lockWidth, widthPadding } = this.options;
 
     if (lockWidth) {
@@ -183,7 +212,7 @@ class VariableWeightWave {
         span.style.fontVariationSettings = `"${axis}" ${maxWeight}`;
       });
 
-      let widths = this.spans.map((span) => span.getBoundingClientRect().width);
+      let widths = this.spans.map((span) => span.getBoundingClientRect().width / scale.x);
 
       this.spans.forEach((span, i) => {
         let formatted = this.charMetrics[i].currentWeight.toFixed(1);
@@ -197,18 +226,21 @@ class VariableWeightWave {
 
     this.spans.forEach((span, i) => {
       let rect = span.getBoundingClientRect();
-      this.charMetrics[i].relX = rect.left - elRect.left + rect.width / 2;
-      this.charMetrics[i].relY = rect.top - elRect.top + rect.height / 2;
+      this.charMetrics[i].relX = (rect.left - elRect.left + rect.width / 2) / scale.x;
+      this.charMetrics[i].relY = (rect.top - elRect.top + rect.height / 2) / scale.y;
     });
   }
 
   wake() {
+    if (this.destroyed) return;
     if (typeof this.options.onWake === "function") {
       this.options.onWake(this);
     }
   }
 
   animate(now = performance.now(), dtScale = 1) {
+    if (this.destroyed) return false;
+
     let { minWeight, maxWeight, radius, smoothing, settleEpsilon } = this.options;
     let smoothFactor = 1 - Math.pow(1 - smoothing, dtScale);
     let count = this.charMetrics.length;
@@ -283,26 +315,36 @@ export class VariableFontWeightWave {
     this.clientY = null;
     this.rafId = null;
     this.lastRAFTime = null;
+    this.destroyed = false;
 
     this.pipeline.subscribe(id, "click_move", ({ event }) => {
+      if (this.destroyed) return;
       if (typeof event?.clientX === "number" && typeof event?.clientY === "number") {
         this.pointerMove(event.clientX, event.clientY);
       }
     });
-    this.pipeline.subscribe(id, "click_leave", () => {
-      this.pointerLeave();
+    this.pipeline.subscribe(id, "click_leave", ({ event } = {}) => {
+      if (this.destroyed) return;
+      if (!event || event.relatedTarget == null) {
+        this.pointerLeave();
+      }
     });
     this.pipeline.subscribe(id, "resize", () => {
+      if (this.destroyed) return;
       this.resize();
     });
     this.pipeline.subscribe(id, "scroll", () => {
+      if (this.destroyed) return;
       this.scroll();
     });
 
     if (document.fonts != null && document.fonts.ready != null) {
       document.fonts.ready.then(() => {
+        if (this.destroyed) return;
         requestAnimationFrame(() => {
+          if (this.destroyed) return;
           requestAnimationFrame(() => {
+            if (this.destroyed) return;
             this.resize();
           });
         });
@@ -311,6 +353,12 @@ export class VariableFontWeightWave {
   }
 
   #tick = (now) => {
+    if (this.destroyed) {
+      this.rafId = null;
+      this.lastRAFTime = null;
+      return;
+    }
+
     let dt = this.lastRAFTime == null ? 1 / 60 : Math.min(Math.max((now - this.lastRAFTime) / 1000, 0), 0.05);
     this.lastRAFTime = now;
     let dtScale = Math.min(Math.max(dt * 60, 0.1), 2.0);
@@ -324,6 +372,7 @@ export class VariableFontWeightWave {
   };
 
   wakeItem(instance) {
+    if (this.destroyed) return;
     this.activeItems.add(instance);
 
     if (this.externalLoop) {
@@ -340,7 +389,7 @@ export class VariableFontWeightWave {
   }
 
   add(target, text, options = {}) {
-    if (target == null) return null;
+    if (this.destroyed || target == null) return null;
 
     let instance = new VariableWeightWave(target, text, {
       ...options,
@@ -353,6 +402,7 @@ export class VariableFontWeightWave {
 
   remove(instance) {
     if (instance == null) return;
+    instance.destroyed = true;
     if (instance.waveTimerId !== null) {
       clearTimeout(instance.waveTimerId);
       instance.waveTimerId = null;
@@ -368,7 +418,7 @@ export class VariableFontWeightWave {
   }
 
   step(now = performance.now(), dtScale = 1) {
-    if (this.activeItems.size === 0) return false;
+    if (this.destroyed || this.activeItems.size === 0) return false;
 
     for (let item of this.activeItems) {
       if (!item.animate(now, dtScale)) {
@@ -402,5 +452,23 @@ export class VariableFontWeightWave {
   scroll() {
     if (this.clientX === null || this.clientY === null) return;
     this.items.forEach((item) => item.updatePointer(this.clientX, this.clientY));
+  }
+
+  destroy() {
+    this.destroyed = true;
+    if (this.rafId !== null) {
+      cancelAnimationFrame(this.rafId);
+      this.rafId = null;
+      this.lastRAFTime = null;
+    }
+    for (let item of this.items) {
+      item.destroyed = true;
+      if (item.waveTimerId !== null) {
+        clearTimeout(item.waveTimerId);
+        item.waveTimerId = null;
+      }
+    }
+    this.items.clear();
+    this.activeItems.clear();
   }
 }

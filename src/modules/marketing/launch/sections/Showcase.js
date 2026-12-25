@@ -42,8 +42,6 @@ import {
   clipBoardRead
 } from "@/crucial";
 
-import { VariableFontWeightWave } from "../../effects/VariableFontWeightWave";
-
 import nextArrowIcon from "@assets/lesson/timeline/next.svg?raw";
 import backArrowIcon from "@assets/lesson/timeline/back.svg?raw";
 
@@ -133,7 +131,7 @@ export class Frame {
               <div class="purposePageTitle">Accessibility</div>
               <div class="purposePageSlogan">Every desk gets a front-row seat.</div>
               <div class="purposePageImage">
-                <img src="${accessibilityImage}" />
+                <img src="${accessibilityImage}" decoding="async" />
               </div>
               <div class="purposePageSticky">
                 <div class="purposePageStickyContent">Give every student an instant, clear view of the board right on their screen—regardless of where they're at in the room.</div>
@@ -144,8 +142,8 @@ export class Frame {
               <div class="purposePageTitle">Collaboration</div>
               <div class="purposePageSlogan">Active participation, without the chaos.</div>
               <div class="purposePageImage">
-                <img src="${collaboration1Image}" />
-                <img src="${collaboration2Image}" />
+                <img src="${collaboration1Image}" decoding="async" />
+                <img src="${collaboration2Image}" decoding="async" />
               </div>
               <div class="purposePageSticky">
                 <div class="purposePageStickyContent">Run whole-class and group discussions with real-time visibility and granular permission controls.</div>
@@ -156,7 +154,7 @@ export class Frame {
               <div class="purposePageTitle">Interactivity</div>
               <div class="purposePageSlogan">Bring lessons to life.</div>
               <div class="purposePageImage">
-                <img src="${interactivityImage}" />
+                <img src="${interactivityImage}" decoding="async" />
               </div>
               <div class="purposePageSticky">
                 <div class="purposePageStickyContent">Easily add interactivity to static board content. Drop in live widgets, external links, and interactive media onto any whiteboard.</div>
@@ -209,7 +207,6 @@ export class Frame {
     ".showcaseLaptop": `position: absolute; width: 128%; height: auto; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0) scale(0.72); z-index: 2`,
     ".showcaseDesk": `position: absolute; width: 184%; height: auto; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0) scale(0.72); z-index: 1`,
     //".showcaseLaptop > svg": `display: block; width: 100%; overflow: visible`,
-    ".showcaseDesk": `position: absolute; width: 184%; height: auto; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0) scale(0.72); will-change: transform; z-index: 1`,
     //".showcaseDesk > svg": `display: block; width: 100%`,
     ".showcaseContent": `position: absolute; width: 100%; height: 100%; left: 0; top: 0; background: var(--pageColor); border-radius: 2.11cqw; transform: scale(0.72); pointer-events: none; z-index: 3; overflow: clip`,
     ".showcaseNav": `--maxWidth: 939px; --bottomPosition: 24px; --navHeight: 50px; --spaceMargin: 8px; --gap: 6px; --fullWidth: min(var(--maxWidth), calc(100% - (var(--bottomPosition) * 2))); position: absolute; box-sizing: border-box; display: flex; gap: var(--gap); width: min(244px, var(--fullWidth)); height: calc(var(--navHeight) + (var(--spaceMargin) * 2)); left: 0; right: 0; bottom: calc(var(--bottomPosition) - var(--spaceMargin)); margin: 0 auto; border-radius: calc((var(--navHeight) / 2) + var(--spaceMargin)); opacity: 0; visibility: hidden; pointer-events: none; overflow: clip; transform: translate3d(0, 30px, 0) scale(0.92); justify-content: center; align-items: center; transition: transform 0.3s cubic-bezier(0.4, 0, 1, 1), width 0.28s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease-in, visibility 0s linear 0.3s; z-index: 5`,
@@ -237,7 +234,7 @@ export class Frame {
     ".purposeHeaderVisual:last-child > svg": `transform: rotateZ(10deg)`,
     ".purposeHeaderContent": `box-sizing: border-box; display: flex; flex-direction: column; width: 100%; padding-top: clamp(0px, calc(var(--visualSize) - var(--w)), var(--visualSize)); align-items: center`,
     ".purposeHeaderContentTitle": `box-sizing: border-box; width: 100%; max-width: calc(var(--titleMax) + ((var(--visualSize) + var(--gap)) * 2)); padding-inline: clamp(16px, var(--w), calc(var(--visualSize) + var(--gap))); font-size: clamp(24px, 6cqi, 28px); font-weight: 500; letter-spacing: 0.06em; text-wrap: balance`,
-    ".purposeHeaderContentTitle > span": `font-family: var(--playfulFont); font-size: clamp(32px, 10cqi, 38px); color: var(--theme); letter-spacing: 0.02em; cursor: none`,
+    ".purposeHeaderContentTitle > span": `font-family: var(--playfulFont); font-size: clamp(32px, 10cqi, 42px); color: var(--theme); letter-spacing: 0.02em; cursor: none`,
     ".purposeHeaderContentDetail": `box-sizing: border-box; width: 100%; max-width: calc(var(--titleMax) + ((var(--visualSize) + var(--gap)) * 2)); padding-inline: clamp(16px, var(--w), calc(var(--visualSize) + var(--gap))); margin: 16px 0; font-size: 18px; line-height: 150%; text-wrap: balance`,
     ".purposePageHolder": `display: flex; flex-wrap: wrap; gap: 24px; width: calc(100% - 64px); max-width: var(--maxContentWidth); margin-top: 24px; justify-content: center; align-items: center; z-index: 2`,
     ".purposePage": `--themeColor: rgb(var(--themeColorRGB)); --shadow: 0 0 8px 0 rgba(var(--themeColorRGB), .3); position: relative; box-sizing: border-box; display: flex; flex-direction: column; width: 300px; max-width: calc(100vw - 64px); max-width: calc(100dvw - 64px); padding: 16px; align-items: center; background: var(--pageColor); border-radius: 16px; box-shadow: -1px 0px 8px rgba(0, 0, 0, .2)`,
@@ -292,12 +289,13 @@ export class Frame {
   MAX_HARDWARE_PHYS_PX = 4096; // Prevents oversized GPU textures on ultrawide monitors
 
   floatingManager = null;
-  waveManager = null;
   _overviewVis = "visible";
   _showcaseVis = "hidden";
   _purposeState = "hidden";
   _isZoomedIn = false;
   _showDemoNav = false;
+
+  destroyed = false;
 
   applyTimeline() {
     let s = this.renderedFadeScroll;
@@ -513,12 +511,14 @@ export class Frame {
       return;
     }
 
-    let containerRect = this.showcaseNavButtonsContainer.getBoundingClientRect();
-    let buttonRect = button.getBoundingClientRect();
-    this.showcaseNavButtonsContainer.scrollTo({
-      left: this.showcaseNavButtonsContainer.scrollLeft + (buttonRect.left - containerRect.left) - (containerRect.width / 2) + (buttonRect.width / 2),
-      behavior: "smooth"
-    });
+    if (this._showDemoNav) {
+      let containerRect = this.showcaseNavButtonsContainer.getBoundingClientRect();
+      let buttonRect = button.getBoundingClientRect();
+      this.showcaseNavButtonsContainer.scrollTo({
+        left: this.showcaseNavButtonsContainer.scrollLeft + (buttonRect.left - containerRect.left) - (containerRect.width / 2) + (buttonRect.width / 2),
+        behavior: "smooth"
+      });
+    }
 
     if (this.currentShowcaseNavButton == button) {
       return;
@@ -544,12 +544,19 @@ export class Frame {
   }
 
   wakeScrollRAF() {
+    if (this.destroyed) return;
     if (this.scrollRAF == null) {
       this.scrollRAF = requestAnimationFrame((now) => this.scrollRefresh(now));
     }
   }
 
   scrollRefresh(now = performance.now()) {
+    if (this.destroyed) {
+      this.scrollRAF = null;
+      this.lastRAFTime = null;
+      return;
+    }
+
     let dt = this.lastRAFTime == null ? 1 / 60 : Math.min(Math.max((now - this.lastRAFTime) / 1000, 0), 0.05);
     this.lastRAFTime = now;
     // Normalized to 60Hz (dtScale = 1 at 60fps)
@@ -577,12 +584,7 @@ export class Frame {
       needsNextFrame = true;
     }
 
-    // Variable font weight wave (single consolidated rAF):
-    if (this.waveManager != null && this.waveManager.step(now, dtScale)) {
-      needsNextFrame = true;
-    }
-
-    if (needsNextFrame) {
+    if (needsNextFrame && !this.destroyed) {
       this.scrollRAF = requestAnimationFrame((ts) => this.scrollRefresh(ts));
     } else {
       this.scrollRAF = null;
@@ -724,7 +726,23 @@ export class Frame {
     }
   }
 
+  destroy() {
+    if (this.destroyed) return;
+    this.destroyed = true;
+    if (this.scrollRAF != null) {
+      cancelAnimationFrame(this.scrollRAF);
+      this.scrollRAF = null;
+      this.lastRAFTime = null;
+    }
+    if (this.floatingManager != null) {
+      this.floatingManager.destroy();
+      this.floatingManager = null;
+    }
+  }
+
   js(frame) {
+    if (this.destroyed) return;
+
     this.section = frame.querySelector(".section");
     this.sticky = frame.querySelector(".sticky");
     this.overviewBackdrop = this.sticky.querySelector(".overviewBackdrop");
@@ -754,21 +772,21 @@ export class Frame {
     this.purposeContent = this.purposeSticky.querySelector(".purposeContent");
     this.purposeSpacer = this.purposeTrack.querySelector(".purposeSpacer");
 
-    // Setup Variable Text (driven by Showcase's single rAF):
-    this.waveManager = new VariableFontWeightWave("overviewHeaderText", this.parent.pipeline, {
-      externalLoop: true,
-      onWake: () => this.wakeScrollRAF()
-    });
-    this.waveManager.add(this.headerSloganBottom, "Everyone's Desk", {
+    // Setup Variable Text (shared manager owned by Launch-2.0.js):
+    this.parent.waveManager.add(this.headerSloganBottom, "Everyone's Desk", {
       maxWeight: 800,
       waveOnStart: true
     });
-    this.waveManager.add(this.purposeContent.querySelector(".purposeHeaderContentTitle > span"), "Collaborative Joy", {
+    this.parent.waveManager.add(this.purposeContent.querySelector(".purposeHeaderContentTitle > span"), "Collaborative Joy", {
       maxWeight: 800
     });
 
     // Listen once for SurroundElements' FloatingElements manager BEFORE calling setFrame:
     this.overviewSurroundElements.addEventListener("floatingElementsReady", (event) => {
+      if (this.destroyed) {
+        event.detail?.destroy?.();
+        return;
+      }
       this.floatingManager = event.detail;
       this.floatingManager.setWakeCallback(() => this.wakeScrollRAF());
       if (this.fixedHeight) {
@@ -806,6 +824,7 @@ export class Frame {
 
     // Handle Resize & Initial Bounds:
     this.parent.pipeline.subscribe("showcaseResize", "resize", () => {
+      if (this.destroyed) return;
       this.onResize();
       this.onBoundsChange(true);
     });
@@ -814,17 +833,20 @@ export class Frame {
 
     // Handle Scroll Event:
     this.parent.pipeline.subscribe("showcaseScroll", "scroll", () => {
+      if (this.destroyed) return;
       this.onBoundsChange();
     });
 
     // Update account on load:
     this.parent.pipeline.subscribe("showcaseConnect", "connect", () => {
+      if (this.destroyed) return;
       this.updateConnectLogin();
     });
     this.updateConnectLogin();
 
     // Update theme:
     this.parent.pipeline.subscribe("showcaseTheme", "theme", () => {
+      if (this.destroyed) return;
       this.updateTheme();
     });
     this.updateTheme();

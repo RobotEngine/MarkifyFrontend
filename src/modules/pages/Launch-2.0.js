@@ -48,13 +48,14 @@ import { Frame as TopbarFrame } from "../marketing/topbar/Topbar";
 
 import "@fontsource-variable/playpen-sans";
 
+import { VariableFontWeightWave } from "../marketing/effects/VariableFontWeightWave";
+
 // Static import the first section since it's required to see the page:
 import { Frame as ShowcaseSection } from "../marketing/launch/sections/Showcase";
 
 export class Page extends PageFrame {
   sections = [
     ShowcaseSection,
-    import("../marketing/launch/sections/Purpose"),
     import("../marketing/launch/sections/Features"),
     import("../marketing/launch/sections/Testimonials"),
     import("../marketing/launch/sections/Trust"),
@@ -99,13 +100,39 @@ export class Page extends PageFrame {
   };
 
   onConnect() {
+    if (this.destroyed || this.pipeline == null) return;
     this.pipeline.publish("connect");
   }
   updateTheme() {
+    if (this.destroyed || this.pipeline == null) return;
     this.pipeline.publish("theme");
   }
 
+  destroyed = false;
   loadedSections = [];
+  waveManager = null;
+
+  destroy() {
+    if (this.destroyed) return;
+    this.destroyed = true;
+
+    for (let section of this.loadedSections) {
+      if (section != null && typeof section.destroy === "function") {
+        section.destroy();
+      }
+    }
+    this.loadedSections = [];
+
+    if (this.waveManager != null) {
+      this.waveManager.destroy();
+      this.waveManager = null;
+    }
+  }
+
+  close() {
+    this.destroy();
+  }
+
   async js(page) {
     this.pipeline = new Pipeline;
 
@@ -114,12 +141,21 @@ export class Page extends PageFrame {
 
     this.container = page.querySelector(".container");
 
+    this.waveManager = new VariableFontWeightWave("launchWaveText", this.pipeline);
+
     // Load sections:
     for (let i = 0; i < this.sections.length; i++) {
       let newSection = document.createElement("div");
       newSection.className = "section";
       this.container.appendChild(newSection);
-      this.setFrame(this.sections[i], newSection);
+      this.setFrame(this.sections[i], newSection).then((mod) => {
+        if (mod == null) return;
+        if (this.destroyed) {
+          mod.destroy?.();
+          return;
+        }
+        this.loadedSections.push(mod);
+      });
     }
 
     // Set topbar:
@@ -140,18 +176,19 @@ export class Page extends PageFrame {
     this.addEventListener(window, "pointermove", (event) => {
       this.pipeline.publish("pointermove", { event });
       this.pipeline.publish("click_move", { type: "pointermove", event });
-    }, { passive: false });
+    }, { passive: true });
     this.addEventListener(window, "touchmove", (event) => {
       this.pipeline.publish("touchmove", { event });
-    }, { passive: false });
+    }, { passive: true });
     this.addEventListener(window, "pointerup", (event) => {
       this.pipeline.publish("pointerup", { event });
       this.pipeline.publish("click_end", { type: "pointerup", event });
-    }, { passive: false });
+    }, { passive: true });
     this.addEventListener(window, "touchend", (event) => {
       this.pipeline.publish("touchend", { event });
-    }, { passive: false });
+    }, { passive: true });
     this.addEventListener(document, "pointerout", (event) => {
+      if (event.relatedTarget != null) return;
       this.pipeline.publish("pointerleave", { event });
       this.pipeline.publish("click_leave", { type: "pointerleave", event });
     });

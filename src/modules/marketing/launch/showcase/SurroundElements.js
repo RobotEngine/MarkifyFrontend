@@ -1,47 +1,3 @@
-import {
-  head,
-  body,
-  app,
-  PageFrame,
-  fixed,
-  favicon,
-
-  assetURL,
-
-  userID,
-  account,
-
-  changeGlobalImports,
-  mouseDown,
-  appendCSS,
-  setPage,
-  setFrame,
-  sleep,
-  cleanString,
-  uncleanString,
-  hash,
-  timeSince,
-  formatFullDate,
-  addS,
-  getParam,
-  modifyParams,
-  getEpoch,
-  checkForAuth,
-  sendRequest,
-  socket,
-  connected,
-  subscribe,
-  getLocalStore,
-  setLocalStore,
-  getObject,
-  copyObject,
-  objectUpdate,
-  objectEqual,
-  getTheme,
-  textBoxError,
-  clipBoardRead
-} from "@/crucial";
-
 import { FloatingElements } from "../../effects/FloatingElements";
 
 import force from "@assets/marketing/launch/showcase/elements/force.svg?raw";
@@ -65,6 +21,8 @@ export class Frame {
   css = {};
 
   js(frame) {
+    if (this.parent?.destroyed) return;
+
     frame.style.width = "100%";
     frame.style.height = "100%";
 
@@ -73,12 +31,9 @@ export class Frame {
       flyToCenter: true,
       scrollFade: true,
       scrollShrink: true,
-      externalLoop: true
+      externalLoop: true,
+      scrollLerp: 1
     });
-    frame.dispatchEvent(new CustomEvent("floatingElementsReady", {
-      bubbles: true,
-      detail: manager
-    }));
 
     manager.createElement({
       x: 8,
@@ -167,5 +122,10 @@ export class Frame {
       rotateZ: 6,
       svg: widget
     });
+
+    frame.dispatchEvent(new CustomEvent("floatingElementsReady", {
+      bubbles: true,
+      detail: manager
+    }));
   }
 }

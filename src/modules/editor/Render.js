@@ -1,6 +1,6 @@
 // RENDER : Handles rendering objects/annotations onto the board:
 
-import { changeGlobalImports, getEpoch, sendRequest, sleep } from "@/crucial";
+import { changeGlobalImports, generateID, sleep } from "@/crucial";
 
 import { renderPage } from "./render/pdf/render-page";
 
@@ -44,60 +44,7 @@ export class Render {
     return "pending_" + randomString(10) + Date.now();
   }*/
   generateID() {
-    // 24 Hex Chars (MongoDB ObjectID compatible):
-    // 8 Chars = Epoch Seconds
-    // 4 Chars = Milliseconds from Epoch Seconds
-    // 10 Chars = Randomly generated ID from instantiation
-    // 2 Chars = Incrementing counter
-
-    if (this.idSessionID == null) {
-      let bytes = new Uint8Array(5);
-
-      let cryptoLib;
-      if (
-        typeof globalThis != "undefined"
-        && globalThis.crypto != null
-      ) {
-        cryptoLib = globalThis.crypto;
-      } else if (typeof window != "undefined") {
-        cryptoLib = window.crypto;
-      }
-
-      if (cryptoLib != null && cryptoLib.getRandomValues != null) {
-        cryptoLib.getRandomValues(bytes);
-      } else {
-        for (let i = 0; i < 5; i++) {
-          bytes[i] = Math.floor(Math.random() * 256);
-        }
-      }
-
-      this.idSessionID = Array.from(bytes, b =>
-        b.toString(16).padStart(2, "0")
-      ).join("");
-      this.idCounter = 0;
-    }
-
-    let now = Math.max(Math.floor(getEpoch()), this.idNow ?? 0);
-
-    if (this.idCounter >= 256) {
-      //while (now == this.idNow) {
-      //  now = Math.floor(getEpoch());
-      //}
-      if (now <= this.idNow) {
-        now = this.idNow + 1;
-      }
-      this.idCounter = 0;
-    }
-
-    this.idNow = now;
-
-    let secondsTimestamp = Math.floor(this.idNow / 1000).toString(16).padStart(8, "0").slice(0, 8);
-    let msTimestamp = (this.idNow % 1000).toString(16).padStart(4, "0");
-    let counterHex = this.idCounter.toString(16).padStart(2, "0");
-
-    this.idCounter++;
-
-    return secondsTimestamp + msTimestamp + this.idSessionID + counterHex;
+    return generateID(); // 24 Hex Chars (MongoDB ObjectID compatible):
   }
 
   async setMarginSize(force) {

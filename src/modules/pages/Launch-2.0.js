@@ -53,6 +53,9 @@ import { VariableFontWeightWave } from "../marketing/effects/VariableFontWeightW
 // Static import the first section since it's required to see the page:
 import { Frame as ShowcaseSection } from "../marketing/launch/sections/Showcase";
 
+import dotsblackBackdrop from "@assets/backgrounds/dotsblack.svg?no-inline";
+import dotswhiteBackdrop from "@assets/backgrounds/dotswhite.svg?no-inline";
+
 export class Page extends PageFrame {
   sections = [
     ShowcaseSection,
@@ -68,11 +71,11 @@ export class Page extends PageFrame {
       <div class="interfaceSide"></div>
       <div class="interfaceCenter">
         <div class="topbarHolder"></div>
-        <svg class="overlay" width="100%" height="100%">
+        <svg class="overlay">
           <defs>
             <mask id="launch-overlay-frame-mask">
               <rect width="100%" height="100%" fill="white" />
-              <rect x="8" y="8" rx="12" fill="black" style="width: calc(100% - 16px); height: calc(100% - 16px);" />
+              <rect x="8" y="8" rx="12" fill="black" style="width: calc(100% - 16px); height: calc(100% - 16px)" />
             </mask>
           </defs>
           <rect width="100%" height="100%" fill="var(--pageColor)" mask="url(#launch-overlay-frame-mask)" />
@@ -105,7 +108,21 @@ export class Page extends PageFrame {
   }
   updateTheme() {
     if (this.destroyed || this.pipeline == null) return;
+    if (getTheme() != "dark") {
+      this.container.style.setProperty("--dotsBackground", "url(" + dotsblackBackdrop + ")");
+    } else {
+      this.container.style.setProperty("--dotsBackground", "url(" + dotswhiteBackdrop + ")");
+    }
     this.pipeline.publish("theme");
+  }
+
+  syncBounds(event) {
+    if (this.destroyed || this.pipeline == null) return;
+    if (this.topbar != null) {
+      this.topbar.update();
+    }
+    this.pipeline.publish("resize", { event });
+    this.pipeline.publish("bounds_change", { type: "scroll", event });
   }
 
   destroyed = false;
@@ -143,36 +160,24 @@ export class Page extends PageFrame {
 
     this.waveManager = new VariableFontWeightWave("launchWaveText", this.pipeline);
 
-    // Load sections:
-    for (let i = 0; i < this.sections.length; i++) {
-      let newSection = document.createElement("div");
-      newSection.className = "section";
-      this.container.appendChild(newSection);
-      this.setFrame(this.sections[i], newSection).then((mod) => {
-        if (mod == null) return;
-        if (this.destroyed) {
-          mod.destroy?.();
-          return;
-        }
-        this.loadedSections.push(mod);
-      });
-    }
-
-    // Set topbar:
-    this.topbar = await this.setFrame(TopbarFrame, this.topbarHolder);
-
-    // Events:
-    this.addEventListener(window, "resize", (event) => {
-      if (this.topbar != null) {
-        this.topbar.update();
-      }
-      this.pipeline.publish("resize", { event });
-      this.pipeline.publish("bounds_change", { type: "scroll", event });
-    }, { passive: true });
+    // Attach listeners BEFORE loading sections / awaiting TopbarFrame so restored scroll events aren't missed:
+    this.addEventListener(window, "resize", (event) => { this.syncBounds(event); }, { passive: true });
     this.addEventListener(window, "scroll", (event) => {
       this.pipeline.publish("scroll", { event });
       this.pipeline.publish("bounds_change", { type: "scroll", event });
     }, { passive: true });
+    this.addEventListener(window, "pageshow", (event) => {
+      if (event.persisted || window.scrollY > 0) {
+        this.syncBounds(event);
+      }
+    });
+    if (document.readyState !== "complete") {
+      this.addEventListener(window, "load", (event) => {
+        if (window.scrollY > 0) {
+          this.syncBounds(event);
+        }
+      }, { once: true });
+    }
     this.addEventListener(window, "pointermove", (event) => {
       this.pipeline.publish("pointermove", { event });
       this.pipeline.publish("click_move", { type: "pointermove", event });
@@ -192,5 +197,28 @@ export class Page extends PageFrame {
       this.pipeline.publish("pointerleave", { event });
       this.pipeline.publish("click_leave", { type: "pointerleave", event });
     });
+
+    // Load sections:
+    let pendingSections = this.sections.length;
+    for (let i = 0; i < this.sections.length; i++) {
+      let newSection = document.createElement("div");
+      newSection.className = "section";
+      this.container.appendChild(newSection);
+      this.setFrame(this.sections[i], newSection).then((mod) => {
+        if (mod == null) return;
+        if (this.destroyed) {
+          mod.destroy?.();
+          return;
+        }
+        this.loadedSections.push(mod);
+      }).finally(() => {
+        if (--pendingSections === 0 && window.scrollY > 0) {
+          this.syncBounds();
+        }
+      });
+    }
+
+    // Set topbar:
+    this.topbar = await this.setFrame(TopbarFrame, this.topbarHolder);
   }
 }

@@ -190,9 +190,70 @@ export const randomString = (l = 10) => {
   return s;
 }
 
+let idGenerationSession;
+let idGenerationCounter;
+let idGenerationNow;
+export const generateID = () => {
+  // 24 Hex Chars (MongoDB ObjectID compatible):
+  // 8 Chars = Epoch Seconds
+  // 4 Chars = Milliseconds from Epoch Seconds
+  // 10 Chars = Randomly generated ID from instantiation
+  // 2 Chars = Incrementing counter
+  // We use only 2 Chars for the counter since this is running local on usually short-lived sessions
+
+  if (idGenerationSession == null) {
+    let bytes = new Uint8Array(5);
+
+    let cryptoLib;
+    if (
+      typeof globalThis != "undefined"
+      && globalThis.crypto != null
+    ) {
+      cryptoLib = globalThis.crypto;
+    } else if (typeof window != "undefined") {
+      cryptoLib = window.crypto;
+    }
+
+    if (cryptoLib != null && cryptoLib.getRandomValues != null) {
+      cryptoLib.getRandomValues(bytes);
+    } else {
+      for (let i = 0; i < 5; i++) {
+        bytes[i] = Math.floor(Math.random() * 256);
+      }
+    }
+
+    idGenerationSession = Array.from(bytes, b =>
+      b.toString(16).padStart(2, "0")
+    ).join("");
+    idGenerationCounter = 0;
+  }
+
+  let now = Math.max(Math.floor(getEpoch()), idGenerationNow ?? 0);
+
+  if (idGenerationCounter >= 256) {
+    //while (now == idGenerationNow) {
+    //  now = Math.floor(getEpoch());
+    //}
+    if (now <= idGenerationNow) {
+      now = idGenerationNow + 1;
+    }
+    idGenerationCounter = 0;
+  }
+
+  idGenerationNow = now;
+
+  let secondsTimestamp = Math.floor(idGenerationNow / 1000).toString(16).padStart(8, "0").slice(0, 8);
+  let msTimestamp = (idGenerationNow % 1000).toString(16).padStart(4, "0");
+  let counterHex = idGenerationCounter.toString(16).padStart(2, "0");
+
+  idGenerationCounter++;
+
+  return secondsTimestamp + msTimestamp + idGenerationSession + counterHex;
+}
+
 let tempListeners = {};
 export const addTempListener = (listen) => {
-  let listenID = randomString() + Date.now();
+  let listenID = generateID();
   tempListeners[listenID] = listen;
   return listenID;
 }
@@ -321,10 +382,10 @@ export const newModule = async (template, parent) => {
     if (parent != null && parent.moduleID != null && templateClass.scoped != true) {
       templateClass.moduleID = parent.moduleID;
     } else {
-      templateClass.moduleID = randomString(10) + getEpoch();
+      templateClass.moduleID = generateID();
       templateClass.moduleScoped = true;
     }
-    //templateClass.moduleID = randomString(10) + getEpoch();
+    //templateClass.moduleID = generateID();
   }
   module.moduleID = templateClass.moduleID;
   module.moduleScoped = templateClass.moduleScoped;
@@ -358,7 +419,7 @@ export const setFrame = async (modulePromise, frame, extra, parent) => {
 
   extra = extra ?? {};
   
-  let loadId = randomString(15) + getEpoch();
+  let loadId = generateID();
   frameSet.setAttribute("moduleloadid", loadId);
 
   let loadingPlacement = extra.loadingPlacement ?? frameSet;
@@ -1553,6 +1614,8 @@ import {
 
   changeGlobalImports,
   mouseDown,
+  randomString,
+  generateID,
   appendCSS,
   setPage,
   setFrame,

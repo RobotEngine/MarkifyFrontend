@@ -46,8 +46,6 @@ import nextArrowIcon from "@assets/lesson/timeline/next.svg?raw";
 import backArrowIcon from "@assets/lesson/timeline/back.svg?raw";
 
 import blurBackdrop from "@assets/backgrounds/cursorgradient.svg?no-inline";
-import dotsblackBackdrop from "@assets/backgrounds/dotsblack.svg?no-inline";
-import dotswhiteBackdrop from "@assets/backgrounds/dotswhite.svg?no-inline";
 
 import classroomBackdrop from "@assets/marketing/launch/showcase/backgrounds/classroom.png?no-inline";
 import laptopModel from "@assets/marketing/launch/showcase/laptop.svg?no-inline";
@@ -718,14 +716,6 @@ export class Frame {
     }
   }
 
-  updateTheme() {
-    if (getTheme() != "dark") {
-      this.section.style.setProperty("--dotsBackground", "url(" + dotsblackBackdrop + ")");
-    } else {
-      this.section.style.setProperty("--dotsBackground", "url(" + dotswhiteBackdrop + ")");
-    }
-  }
-
   destroy() {
     if (this.destroyed) return;
     this.destroyed = true;
@@ -843,12 +833,5 @@ export class Frame {
       this.updateConnectLogin();
     });
     this.updateConnectLogin();
-
-    // Update theme:
-    this.parent.pipeline.subscribe("showcaseTheme", "theme", () => {
-      if (this.destroyed) return;
-      this.updateTheme();
-    });
-    this.updateTheme();
   }
 }

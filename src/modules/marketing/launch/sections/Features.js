@@ -267,7 +267,7 @@ export class Frame {
 
   static scoped = true;
   css = {
-    ".section": `position: relative; display: flex; flex-direction: column; width: 100%; align-items: center`,
+    ".section": `position: relative; display: flex; flex-direction: column; width: 100%; align-items: center; overflow-x: clip`,
     ".sectionContent": `position: relative; display: flex; flex-direction: column; width: 100%; max-width: var(--maxContentWidth); height: fit-content; overflow-x: clip; align-items: center`,
     ".header": `box-sizing: border-box; display: flex; flex-direction: column; width: 100%; padding: 32px; align-items: center`,
     ".headerTitle": `box-sizing: border-box; width: 100%; font-size: clamp(24px, 6cqi, 28px); font-weight: 500; letter-spacing: 0.06em; text-wrap: balance`,
@@ -297,7 +297,7 @@ export class Frame {
     ".scrollCardDetailHolder:after": `content: ""; position: absolute; width: 100%; height: 60px; left: 0; bottom: 100%; background: linear-gradient(0, var(--pageColor), transparent)`,
     ".scrollCardDetail": `width: 100%; font-size: 14px; line-height: 150%; text-wrap: balance`,
 
-    ".scrollCardCursor": `position: fixed; left: 0; top: 0; width: 48px; height: 48px; visibility: hidden; pointer-events: none; transition: visibility 0s linear 0.18s; z-index: 10`,
+    ".scrollCardCursor": `position: absolute; width: 48px; height: 48px; left: 0; top: 0; visibility: hidden; pointer-events: none; transition: visibility 0s linear 0.18s; z-index: 10`,
     ".scrollCardCursor[show]": `visibility: visible; will-change: transform; transition: visibility 0s linear 0s`,
     ".scrollCardCursorInner": `position: relative; width: 100%; height: 100%; background: rgba(var(--background), .9); backdrop-filter: blur(4px); box-shadow: var(--darkShadow); opacity: 0; transform: scale(0.6); border-radius: 50%; transition: opacity 0.18s ease, transform 0.24s cubic-bezier(0.32, 0.72, 0, 1)`,
     ".scrollCardCursor[show] .scrollCardCursorInner": `opacity: 1; transform: scale(1)`,
@@ -612,9 +612,10 @@ export class Frame {
     let py = this.pointerY;
     let targetState = this.activeRow;
     let targetRect = null;
+    let sectionRect = null;
 
     if (hitTest) {
-      let sectionRect = this.section.getBoundingClientRect();
+      sectionRect = this.section.getBoundingClientRect();
       targetState = null;
 
       if (
@@ -661,7 +662,12 @@ export class Frame {
       return;
     }
 
-    this.cursor.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -50%)`;
+    if (sectionRect == null) {
+      sectionRect = this.section.getBoundingClientRect();
+    }
+    let localX = px - sectionRect.left;
+    let localY = py - sectionRect.top;
+    this.cursor.style.transform = `translate3d(${localX}px, ${localY}px, 0) translate(-50%, -50%)`;
 
     if (dir !== this.cursorDir) {
       this.cursorDir = dir;
